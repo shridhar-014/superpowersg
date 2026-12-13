@@ -47,9 +47,16 @@ export async function saveCategory(_prev: ActionState, fd: FormData): Promise<Ac
   try {
     savedId = await sql.begin(async (tx) => {
       const slug = data.slug ? data.slug : await uniqueSlug(tx, "categories", data.name, id);
+      // A new category with no sort order goes to the end of its list.
+      let sortOrder = data.sort_order;
+      if (!id && String(fd.get("sort_order") ?? "").trim() === "") {
+        const [{ next }] = await tx<{ next: number }[]>`
+          select coalesce(max(sort_order), 0) + 10 as next from categories where parent_category_id is not distinct from ${data.parent_category_id}`;
+        sortOrder = Math.min(next, 10000);
+      }
       const fields = {
         name: data.name, slug, description: data.description, parent_category_id: data.parent_category_id,
-        status: data.status, sort_order: data.sort_order,
+        status: data.status, sort_order: sortOrder,
       };
       let cid: number;
       if (id) {

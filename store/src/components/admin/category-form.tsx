@@ -59,7 +59,7 @@ export default function CategoryForm({
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="URL slug" name="slug" defaultValue={category?.slug ?? ""} state={state} hint="Leave empty to generate from the name." maxLength={90} />
-        <Field label="Sort order" name="sort_order" type="number" defaultValue={category?.sort_order ?? 0} state={state} hint="Lower numbers appear first." />
+        <Field label="Sort order" name="sort_order" type="number" defaultValue={category?.sort_order ?? ""} placeholder="Auto — end of list" state={state} hint="Lower numbers appear first in menus." />
       </div>
       <Field label="Image" name="image" state={state} hint="Shown on the homepage and category page. JPG/PNG/WebP up to 8 MB.">
         <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/avif" className="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" />
