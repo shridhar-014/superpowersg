@@ -23,7 +23,19 @@ function create() {
  * Shared connection pool. Every query goes through postgres.js tagged templates,
  * which send values as bound parameters — user input is never spliced into SQL.
  */
-export const sql: postgres.Sql = (globalThis.__jpSql ??= create());
+export const sql: postgres.Sql = new Proxy(function () {} as unknown as postgres.Sql, {
+  // Created on first use, so importing this module (e.g. during `next build`) needs no credentials.
+  apply: (_t, _this, args: unknown[]) => (getSql() as unknown as (...a: unknown[]) => unknown)(...args),
+  get: (_t, prop) => {
+    const real = getSql() as unknown as Record<string | symbol, unknown>;
+    const value = real[prop];
+    return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(real) : value;
+  },
+});
+
+function getSql(): postgres.Sql {
+  return (globalThis.__jpSql ??= create());
+}
 
 export type Tx = postgres.TransactionSql;
 export type Db = postgres.Sql | postgres.TransactionSql;

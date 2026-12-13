@@ -103,14 +103,6 @@ export const categorySchema = z.object({
   sort_order: intField("Sort order", -10000, 10000).default(0),
 });
 
-const listField = (max: number) =>
-  z
-    .string()
-    .optional()
-    .transform((v) =>
-      Array.from(new Set((v ?? "").split(",").map((s) => s.trim()).filter(Boolean))).slice(0, max),
-    );
-
 export const productSchema = z
   .object({
     name: trimmed(2, 160, "Product name"),
@@ -138,8 +130,6 @@ export const productSchema = z
     is_bestseller: checkbox,
     meta_title: optionalText(120),
     meta_description: optionalText(300),
-    sizes: listField(20),
-    colours: listField(20),
   })
   .refine((d) => d.discounted_price === null || Number(d.discounted_price) <= Number(d.price), {
     path: ["discounted_price"],
@@ -154,7 +144,7 @@ export const variantRowSchema = z.object({
   price: optionalMoney("Variant price"),
   stock_quantity: intField("Variant stock", 0, 1_000_000),
   is_active: z.boolean().default(true),
-});
+}).refine((v) => v.size || v.colour, { message: "Each variant needs a size or a colour.", path: ["size"] });
 
 export const stockAdjustSchema = z.object({
   product_id: idField,
@@ -181,8 +171,9 @@ export const couponSchema = z
       .optional()
       .transform((v) => (v ? Number(v) : null))
       .refine((v) => v === null || (Number.isInteger(v) && v > 0), "Usage limit must be a positive whole number."),
-    starts_at: z.string().optional().transform((v) => (v ? new Date(v) : null)),
-    expiry_date: z.string().optional().transform((v) => (v ? new Date(v) : null)),
+    // Dates come from <input type="date"> and are interpreted in India time (IST).
+    starts_at: z.string().optional().transform((v) => (v ? new Date(`${v}T00:00:00+05:30`) : null)),
+    expiry_date: z.string().optional().transform((v) => (v ? new Date(`${v}T23:59:59+05:30`) : null)),
     status: z.enum(["active", "inactive"]),
   })
   .refine((d) => d.discount_type !== "percentage" || Number(d.discount_value) <= 100, {
@@ -235,6 +226,29 @@ export const checkoutSchema = z.object({
     .optional()
     .transform((v) => (v ? v : null)),
   save_address: checkbox,
+});
+
+export const bannerSchema = z.object({
+  title: z.string().trim().min(1, "Title is required.").max(120),
+  subtitle: optionalText(240),
+  cta_label: optionalText(40),
+  cta_href: z
+    .string()
+    .trim()
+    .transform((v) => (v === "" ? null : v))
+    .nullable()
+    .refine((v) => v === null || /^\/[A-Za-z0-9/_?=&%.-]*$/.test(v), "Link must be a page on this site, e.g. /category/football"),
+  status: z.enum(["active", "inactive"]),
+  sort_order: intField("Sort order", -10000, 10000).default(0),
+});
+
+export const testimonialSchema = z.object({
+  name: z.string().trim().min(1, "Name is required.").max(80),
+  location: optionalText(80),
+  quote: z.string().trim().min(5, "Quote is too short.").max(600),
+  rating: intField("Rating", 1, 5),
+  status: z.enum(["active", "inactive"]),
+  sort_order: intField("Sort order", -10000, 10000).default(0),
 });
 
 export const ORDER_STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled", "refunded"] as const;

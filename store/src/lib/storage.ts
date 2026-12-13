@@ -96,3 +96,10 @@ export async function deleteStoredImage(key: string | null | undefined) {
 export function filesFrom(fd: FormData, field: string): File[] {
   return fd.getAll(field).filter((f): f is File => f instanceof File && f.size > 0);
 }
+
+/** Recovers the storage key from a URL we generated (for rows that only keep the URL). */
+export function storageKeyFromUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const m = url.match(/([a-z]+\/\d{4}\/\d{2}\/[0-9a-f-]{36}\.webp)$/);
+  return m ? m[1] : null;
+}

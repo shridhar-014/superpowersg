@@ -56,6 +56,7 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: "/media/**", search: "" },
       { pathname: "/brand/**", search: "" },
+      { pathname: "/seed/**", search: "" },
     ],
     remotePatterns: supabaseHost
       ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
