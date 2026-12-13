@@ -502,6 +502,7 @@ select.field { appearance: none; }
 .coming-soon h2 { font-size: clamp(2.2rem, 7vw, 3.4rem); }
 .notify { display: flex; gap: 10px; margin-top: 10px; width: min(420px, 100%); }
 .notify .field { flex: 1; }
+.store-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
 
 /* ---------- Locations & contact ---------- */
 .loc-grid, .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
