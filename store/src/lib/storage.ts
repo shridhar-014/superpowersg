@@ -8,7 +8,7 @@ import { env } from "./env";
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const ALLOWED_FORMATS = new Set(["jpeg", "png", "webp", "avif", "gif", "heif"]);
 
-export const LOCAL_STORAGE_DIR = path.resolve(process.env.LOCAL_STORAGE_DIR || "storage-local");
+export const LOCAL_STORAGE_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.LOCAL_STORAGE_DIR || "storage-local");
 
 export class UploadError extends Error {}
 
@@ -67,9 +67,15 @@ export async function storeImage(file: File, folder: "products" | "categories" |
     return { url: `${sb.url}/storage/v1/object/public/${sb.bucket}/${key}`, path: key };
   }
 
-  const dest = path.join(LOCAL_STORAGE_DIR, key);
-  await mkdir(path.dirname(dest), { recursive: true });
-  await writeFile(dest, output);
+  // Serverless hosts (Vercel) have a read-only, throwaway disk: images must go to Supabase Storage there.
+  if (process.env.VERCEL) throw new UploadError("Image storage isn't set up. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the hosting settings.");
+  const dest = path.join(/*turbopackIgnore: true*/ LOCAL_STORAGE_DIR, key);
+  try {
+    await mkdir(path.dirname(dest), { recursive: true });
+    await writeFile(dest, output);
+  } catch {
+    throw new UploadError("Could not save the image on this server. Configure Supabase Storage.");
+  }
   return { url: `/media/${key}`, path: key };
 }
 
@@ -85,7 +91,7 @@ export async function deleteStoredImage(key: string | null | undefined) {
         body: JSON.stringify({ prefixes: [key] }),
       });
     } else {
-      await unlink(path.join(LOCAL_STORAGE_DIR, key));
+      await unlink(path.join(/*turbopackIgnore: true*/ LOCAL_STORAGE_DIR, key));
     }
   } catch {
     // ignore

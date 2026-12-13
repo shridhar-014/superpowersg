@@ -75,8 +75,7 @@ export async function saveCategory(_prev: ActionState, fd: FormData): Promise<Ac
   if (oldImage) await deleteStoredImage(storageKeyFromUrl(oldImage));
 
   revalidatePath("/", "layout");
-  if (!id) redirect(`/admin/categories/${savedId}?created=1`);
-  return { ok: true, message: "Category saved." };
+  redirect(`/admin/categories/${savedId}?${id ? "saved" : "created"}=${Date.now()}`);
 }
 
 /**

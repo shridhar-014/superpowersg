@@ -22,7 +22,9 @@ async function EditCategory({ params, searchParams }: Pick<PageProps<"/admin/cat
   await requireAdmin();
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
-  const created = Boolean((await searchParams).created);
+  const search = await searchParams;
+  const created = Boolean(search.created);
+  const saved = Boolean(search.saved);
   const [category] = await sql<CategoryFormData[]>`
     select id, name, slug, description, image_url, parent_category_id, status, sort_order from categories where id = ${id}`;
   if (!category) notFound();
@@ -50,7 +52,7 @@ async function EditCategory({ params, searchParams }: Pick<PageProps<"/admin/cat
           </>
         }
       />
-      {created && <p role="status" className="mb-4 rounded-xl bg-ok-soft px-4 py-3 text-sm font-medium text-ok">Category created.</p>}
+      {(created || saved) && <p role="status" className="mb-4 rounded-xl bg-ok-soft px-4 py-3 text-sm font-medium text-ok">{created ? "Category created." : "Category saved."}</p>}
       <CategoryForm category={category} parents={parents} key={JSON.stringify(category)} />
       <section className="card mt-6 border-[#f3c2b9] p-5">
         <h2 className="mb-3 font-semibold text-ember-deep">Delete category</h2>

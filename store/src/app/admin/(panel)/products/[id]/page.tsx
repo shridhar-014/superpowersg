@@ -24,7 +24,9 @@ async function EditProduct({ params, searchParams }: Pick<PageProps<"/admin/prod
   await requireAdmin();
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
-  const created = Boolean((await searchParams).created);
+  const search = await searchParams;
+  const created = Boolean(search.created);
+  const saved = Boolean(search.saved);
 
   const [product] = await sql<(ProductFormData & { updated_at: Date })[]>`
     select id, name, slug, sku, short_description, description, category_id, subcategory_id, brand, price, discounted_price,
@@ -57,7 +59,11 @@ async function EditProduct({ params, searchParams }: Pick<PageProps<"/admin/prod
           </>
         }
       />
-      {created && <p role="status" className="mb-4 rounded-xl bg-ok-soft px-4 py-3 text-sm font-medium text-ok">Product created.</p>}
+      {(created || saved) && (
+        <p role="status" className="mb-4 rounded-xl bg-ok-soft px-4 py-3 text-sm font-medium text-ok">
+          {created ? "Product created." : "Product saved."} Changes are live on the store.
+        </p>
+      )}
 
       {images.length > 0 && (
         <section className="card mb-6 p-5">

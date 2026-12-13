@@ -1,11 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import type { ActionState } from "@/components/ui/form";
 import { audit } from "@/lib/audit";
 import { requireAdmin } from "@/lib/auth/dal";
 import { sql } from "@/lib/db";
+import { sendStatusEmail } from "@/lib/email";
 import { changeOrderStatus, CheckoutError } from "@/lib/orders";
 import { clientIp } from "@/lib/request";
 import { checkbox, fieldErrors, formToObject, idField, optionalText, ORDER_STATUSES } from "@/lib/validation";
@@ -39,10 +41,18 @@ export async function updateOrder(_prev: ActionState, fd: FormData): Promise<Act
     await audit(sql, admin, res.changed ? "order.status" : "order.tracking", "order", d.id,
       { from: res.from ?? d.status, to: d.status, note: d.note, tracking: d.tracking_number, restock: d.status === "refunded" ? d.restock : undefined },
       await clientIp());
+    if (res.changed && ["confirmed", "shipped", "delivered", "cancelled", "refunded"].includes(d.status)) {
+      const [o] = await sql<{ order_number: string; access_token: string; shipping_name: string; shipping_email: string; tracking_number: string | null; courier_name: string | null }[]>`
+        select order_number, access_token, shipping_name, shipping_email, tracking_number, courier_name from orders where id = ${d.id}`;
+      if (o) {
+        const tracking = [o.courier_name, o.tracking_number].filter(Boolean).join(" · ") || null;
+        await sendStatusEmail({ orderNumber: o.order_number, accessToken: o.access_token, name: o.shipping_name, email: o.shipping_email, status: d.status, tracking });
+      }
+    }
   } catch (e) {
     if (e instanceof CheckoutError) return { message: e.message };
     throw e;
   }
   revalidatePath("/", "layout");
-  return { ok: true, message: "Order updated." };
+  redirect(`/admin/orders/${d.id}?updated=${Date.now()}`); // fresh form + confirmation banner
 }

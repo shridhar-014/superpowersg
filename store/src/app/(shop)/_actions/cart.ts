@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { readCart, writeCart, writeCoupon } from "@/lib/cart";
 import { sql } from "@/lib/db";
-import { MAX_LINES, MAX_QTY, quoteCart } from "@/lib/orders";
+import { MAX_LINES, MAX_QTY, quoteCart, releaseUnpaidOrders } from "@/lib/orders";
 import type { ActionState } from "@/components/ui/form";
 
 const lineSchema = z.object({
@@ -26,6 +26,7 @@ export async function addToCart(_prev: ActionState, fd: FormData): Promise<Actio
   const parsed = parseLine(fd);
   if (!parsed.success || parsed.data.quantity < 1) return { message: "Please choose a valid quantity." };
   const { product_id, variant_id, quantity } = parsed.data;
+  await releaseUnpaidOrders(30).catch(() => 0); // return stock from abandoned online payments
 
   const [p] = await sql<{ name: string; stock_quantity: number; has_variants: boolean }[]>`
     select p.name, p.stock_quantity, exists (select 1 from product_variants v where v.product_id = p.id and v.is_active) as has_variants

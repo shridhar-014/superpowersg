@@ -3,9 +3,10 @@ import { pruneRateLimits } from "@/lib/auth/rate-limit";
 import { env } from "@/lib/env";
 import { releaseUnpaidOrders } from "@/lib/orders";
 
-// Scheduled job (Vercel Cron, every 15 minutes): cancels online orders that were
+// Scheduled job (Vercel Cron; daily on the Hobby plan, every 15 min on Pro): cancels online orders that were
 // never paid, returning their reserved stock, and clears old rate-limit rows.
-// Vercel sends "Authorization: Bearer $CRON_SECRET".
+// Vercel sends "Authorization: Bearer $CRON_SECRET". The same release also runs
+// whenever someone adds to cart or checks out, so stock is never held for long.
 
 function authorised(req: Request) {
   const secret = env().CRON_SECRET;

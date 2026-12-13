@@ -10,7 +10,7 @@ const KEY = /^(products|categories|banners)\/\d{4}\/\d{2}\/[0-9a-f-]{36}\.webp$/
 export async function GET(_req: Request, ctx: RouteContext<"/media/[...path]">) {
   const key = (await ctx.params).path.join("/");
   if (!KEY.test(key)) return new Response("Not found", { status: 404 });
-  const file = path.join(LOCAL_STORAGE_DIR, key);
+  const file = path.join(/*turbopackIgnore: true*/ LOCAL_STORAGE_DIR, key);
   if (!file.startsWith(LOCAL_STORAGE_DIR + path.sep)) return new Response("Not found", { status: 404 });
   try {
     const body = await readFile(file);

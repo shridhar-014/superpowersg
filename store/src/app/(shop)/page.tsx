@@ -24,9 +24,22 @@ const CLIENTS: [string, string][] = [
   ["kiit", "KIIT"],
 ];
 
+const ORG_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SportingGoodsStore",
+  name: "Jaypee Sports",
+  slogan: "Quality Par Excellence",
+  foundingDate: "1997",
+  telephone: "+91-9155142770",
+  email: "Jaypeesports@gmail.com",
+  sameAs: ["https://www.facebook.com/JaypeeSportsSalesPvtLtd"],
+  address: { "@type": "PostalAddress", streetAddress: "Bharti Compound, South Kusai, Doranda", addressLocality: "Ranchi", addressRegion: "Jharkhand", postalCode: "834002", addressCountry: "IN" },
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c") }} />
       <Suspense fallback={<HeroSkeleton />}>
         <Hero />
       </Suspense>

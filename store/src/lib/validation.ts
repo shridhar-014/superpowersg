@@ -68,8 +68,10 @@ export const intField = (label: string, min = 0, max = 1_000_000) =>
     .min(min, `${label} must be at least ${min}.`)
     .max(max, `${label} must be at most ${max}.`);
 
+/** HTML checkbox: browsers omit unticked boxes entirely, so a missing key means false. */
 export const checkbox = z
-  .union([z.literal("on"), z.literal("true"), z.literal("1"), z.literal(""), z.null(), z.undefined()])
+  .union([z.literal("on"), z.literal("true"), z.literal("1"), z.literal(""), z.null()])
+  .optional()
   .transform((v) => v === "on" || v === "true" || v === "1");
 
 export const idField = z.coerce.number().int().positive();

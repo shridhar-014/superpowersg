@@ -127,8 +127,9 @@ export async function saveProduct(_prev: ActionState, fd: FormData): Promise<Act
   }
 
   revalidatePath("/", "layout");
-  if (!id) redirect(`/admin/products/${productId}?created=1`);
-  return { ok: true, message: "Product saved. Changes are live on the store." };
+  // Redirect (rather than returning a message) so the form reloads with the saved
+  // values and an empty file picker; the banner confirms the save.
+  redirect(`/admin/products/${productId}?${id ? "saved" : "created"}=${Date.now()}`);
 }
 
 class ActionError extends Error {}

@@ -134,25 +134,27 @@ export async function generateMetadata({ params }: PageProps<"/policies/[slug]">
   return page ? { title: page.title, description: page.description, alternates: { canonical: `/policies/${(await params).slug}` } } : {};
 }
 
-export default async function PolicyPage({ params }: PageProps<"/policies/[slug]">) {
-  const { slug } = await params;
-  const page = PAGES[slug];
-  if (!page) notFound();
+export default function PolicyPage({ params }: PageProps<"/policies/[slug]">) {
   return (
     <article className="container-x max-w-3xl py-10 md:py-14">
-      <h1 className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">{page.title}</h1>
-      <Suspense fallback={<Skeleton className="h-96" />}>
-        <Body slug={slug} />
+      <Suspense fallback={<><Skeleton className="mb-6 h-10 w-64" /><Skeleton className="h-96" /></>}>
+        <Policy params={params} />
       </Suspense>
     </article>
   );
 }
 
-async function Body({ slug }: { slug: string }) {
+async function Policy({ params }: Pick<PageProps<"/policies/[slug]">, "params">) {
+  const { slug } = await params;
+  const page = PAGES[slug];
+  if (!page) notFound();
   const settings = await getSettings();
   return (
-    <div className="grid gap-4 leading-relaxed text-ink-2 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_h2]:mt-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-2 [&_ul]:pl-5">
-      {PAGES[slug].body(settings)}
-    </div>
+    <>
+      <h1 className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">{page.title}</h1>
+      <div className="grid gap-4 leading-relaxed text-ink-2 [&_a]:font-semibold [&_a]:text-ink [&_a]:underline [&_h2]:mt-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-2 [&_ul]:pl-5">
+        {page.body(settings)}
+      </div>
+    </>
   );
 }

@@ -13,15 +13,16 @@ import type { OrderStatus } from "@/lib/validation";
 
 export const metadata: Metadata = { title: "Order" };
 
-export default function AdminOrderPage({ params }: PageProps<"/admin/orders/[id]">) {
+export default function AdminOrderPage({ params, searchParams }: PageProps<"/admin/orders/[id]">) {
   return (
     <Suspense fallback={<TableSkeleton rows={10} />}>
-      <OrderDetail params={params} />
+      <OrderDetail params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function OrderDetail({ params }: { params: PageProps<"/admin/orders/[id]">["params"] }) {
+async function OrderDetail({ params, searchParams }: Pick<PageProps<"/admin/orders/[id]">, "params" | "searchParams">) {
+  const updated = Boolean((await searchParams).updated);
   await requireAdmin();
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
@@ -49,6 +50,7 @@ async function OrderDetail({ params }: { params: PageProps<"/admin/orders/[id]">
 
   return (
     <>
+      {updated && <p role="status" className="mb-4 rounded-xl bg-ok-soft px-4 py-3 text-sm font-medium text-ok">Order updated.</p>}
       <PageHeader
         title={`Order ${o.order_number}`}
         subtitle={<>Placed {formatDate(o.created_at, true)} · <StatusBadge status={o.order_status} /> <StatusBadge status={o.payment_status} /></>}

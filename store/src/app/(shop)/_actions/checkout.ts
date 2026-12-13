@@ -8,7 +8,7 @@ import { readCart, writeCart, writeCoupon } from "@/lib/cart";
 import { sql } from "@/lib/db";
 import { sendOrderEmails } from "@/lib/email";
 import { toPaise } from "@/lib/money";
-import { changeOrderStatus, CheckoutError, markOrderPaid, placeOrder, tokensMatch } from "@/lib/orders";
+import { changeOrderStatus, CheckoutError, markOrderPaid, placeOrder, releaseUnpaidOrders, tokensMatch } from "@/lib/orders";
 import { createRazorpayOrder, fetchRazorpayPayment, razorpayConfigured, razorpayKeyId, verifyPaymentSignature } from "@/lib/razorpay";
 import { clientIp } from "@/lib/request";
 import { checkoutSchema, fieldErrors, formToObject } from "@/lib/validation";
@@ -40,6 +40,8 @@ export async function placeOrderAction(_prev: CheckoutState, fd: FormData): Prom
   const lines = await readCart();
   if (lines.length === 0) return { message: "Your cart is empty." };
   const user = await getCustomer();
+  // Free up stock held by abandoned online payments before checking availability.
+  await releaseUnpaidOrders(30).catch(() => 0);
 
   let placed;
   try {
