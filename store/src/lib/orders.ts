@@ -87,9 +87,11 @@ export type PricedLine = {
 async function lockAndPrice(tx: Tx, lines: CartLine[]): Promise<PricedLine[]> {
   const productIds = [...new Set(lines.map((l) => l.productId))].sort((a, b) => a - b);
   const products = await tx<LockedProduct[]>`
-    select p.id, p.name, p.slug, p.sku, p.price, p.discounted_price, p.stock_quantity, p.status,
+    select p.id, p.name, p.slug, p.sku, p.price, p.discounted_price, p.stock_quantity,
+           case when c.status = 'active' then p.status else 'inactive' end as status,
            (select i.image_url from product_images i where i.product_id = p.id order by i.display_order, i.id limit 1) as image_url
-      from products p where p.id in ${tx(productIds)} order by p.id for update of p`;
+      from products p join categories c on c.id = p.category_id
+     where p.id in ${tx(productIds)} order by p.id for update of p`;
   const variants = await tx<LockedVariant[]>`
     select id, product_id, size, colour, sku, price, stock_quantity, is_active
       from product_variants where product_id in ${tx(productIds)} order by id for update`;
@@ -245,10 +247,11 @@ export async function quoteCart(lines: CartLine[], couponCode: string | null) {
   if (clean.length === 0) return { items: [], totals: computeTotals(0, settings), settings };
   const ids = [...new Set(clean.map((l) => l.productId))];
   const products = await sql<(LockedProduct & { has_variants: boolean })[]>`
-    select p.id, p.name, p.slug, p.sku, p.price, p.discounted_price, p.stock_quantity, p.status,
+    select p.id, p.name, p.slug, p.sku, p.price, p.discounted_price, p.stock_quantity,
+           case when c.status = 'active' then p.status else 'inactive' end as status,
            (select i.image_url from product_images i where i.product_id = p.id order by i.display_order, i.id limit 1) as image_url,
            exists (select 1 from product_variants v where v.product_id = p.id and v.is_active) as has_variants
-      from products p where p.id in ${sql(ids)}`;
+      from products p join categories c on c.id = p.category_id where p.id in ${sql(ids)}`;
   const variants = await sql<LockedVariant[]>`
     select id, product_id, size, colour, sku, price, stock_quantity, is_active from product_variants where product_id in ${sql(ids)}`;
   const items = clean.map((line) => {

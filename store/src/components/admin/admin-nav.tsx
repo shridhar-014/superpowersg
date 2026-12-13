@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { adminLogout } from "@/app/admin/_actions/auth";
 
 const NAV = [
@@ -21,8 +21,10 @@ const NAV = [
 
 export default function AdminNav({ adminName, lowStock, pendingOrders }: { adminName: string; lowStock: number; pendingOrders: number }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [pathname]);
+  // Remember which page the menu was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (v: boolean | ((o: boolean) => boolean)) => setOpenOn((typeof v === "function" ? v(open) : v) ? pathname : null);
   const badges = { low: lowStock, pending: pendingOrders };
 
   const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
@@ -31,7 +33,7 @@ export default function AdminNav({ adminName, lowStock, pendingOrders }: { admin
     <>
       <header className="sticky top-0 z-30 flex items-center justify-between bg-ink px-4 py-3 text-white md:hidden">
         <Link href="/admin" className="flex items-center gap-2 font-semibold">
-          <Image src="/brand/jp-logo.svg" alt="" width={28} height={28} className="invert" />
+          <Image src="/brand/jp-logo.svg" alt="" width={62} height={28} className="h-7 w-auto invert" />
           Admin
         </Link>
         <button
@@ -50,7 +52,7 @@ export default function AdminNav({ adminName, lowStock, pendingOrders }: { admin
         className={`${open ? "block" : "hidden"} fixed inset-x-0 top-[60px] bottom-0 z-20 overflow-y-auto bg-ink text-white md:sticky md:top-0 md:block md:h-dvh md:w-64 md:shrink-0`}
       >
         <div className="hidden items-center gap-3 px-6 pb-6 pt-7 md:flex">
-          <Image src="/brand/jp-logo.svg" alt="" width={34} height={34} className="invert" />
+          <Image src="/brand/jp-logo.svg" alt="" width={75} height={34} className="h-[34px] w-auto invert" />
           <div>
             <p className="text-sm font-bold leading-tight">Jaypee Sports</p>
             <p className="text-xs text-white/50">Store admin</p>
