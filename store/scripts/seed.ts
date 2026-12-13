@@ -12,7 +12,7 @@
 import { connect } from "./_db";
 
 const sql = connect();
-const STOCK = Number(process.env.SEED_STOCK ?? 20);
+const STOCK = Number(process.env.SEED_STOCK || 20);
 const STOCK_PER_SIZE = Math.max(1, Math.round(STOCK / 2));
 
 type Cat = { name: string; slug: string; description: string; image?: string; subs: [string, string][] };

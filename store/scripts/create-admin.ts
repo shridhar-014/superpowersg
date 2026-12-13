@@ -13,7 +13,7 @@ const sql = connect();
 async function main() {
   const email = (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD ?? "";
-  const name = (process.env.ADMIN_NAME ?? "Store Admin").trim();
+  const name = (process.env.ADMIN_NAME || "Store Admin").trim();
 
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Set ADMIN_EMAIL to a valid email address.");
   if (!isStrongEnough(password) || password.length < 12)

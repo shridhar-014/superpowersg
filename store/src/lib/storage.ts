@@ -14,6 +14,14 @@ export class UploadError extends Error {}
 
 export type StoredImage = { url: string; path: string };
 
+/**
+ * Auth headers for Supabase Storage. Legacy service_role keys are JWTs and go in
+ * both headers; new-style secret keys (sb_secret_…) are sent as `apikey` only.
+ */
+function storageAuth(key: string): Record<string, string> {
+  return key.startsWith("sb_secret_") ? { apikey: key } : { Authorization: `Bearer ${key}`, apikey: key };
+}
+
 function supabase() {
   const e = env();
   return e.SUPABASE_URL && e.SUPABASE_SERVICE_ROLE_KEY
@@ -55,8 +63,7 @@ export async function storeImage(file: File, folder: "products" | "categories" |
     const res = await fetch(`${sb.url}/storage/v1/object/${sb.bucket}/${key}`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${sb.key}`,
-        apikey: sb.key,
+        ...storageAuth(sb.key),
         "Content-Type": "image/webp",
         "Cache-Control": "31536000",
         "x-upsert": "false",
@@ -87,7 +94,7 @@ export async function deleteStoredImage(key: string | null | undefined) {
     if (sb) {
       await fetch(`${sb.url}/storage/v1/object/${sb.bucket}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${sb.key}`, apikey: sb.key, "Content-Type": "application/json" },
+        headers: { ...storageAuth(sb.key), "Content-Type": "application/json" },
         body: JSON.stringify({ prefixes: [key] }),
       });
     } else {

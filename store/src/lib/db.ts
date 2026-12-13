@@ -11,7 +11,7 @@ function create() {
   // Supabase's transaction pooler (port 6543) cannot use prepared statements.
   const pooled = DATABASE_POOLED === "true" || /:6543\//.test(DATABASE_URL);
   return postgres(DATABASE_URL, {
-    max: Number(process.env.DATABASE_POOL_MAX ?? (pooled ? 5 : 10)),
+    max: Number(process.env.DATABASE_POOL_MAX || (pooled ? 5 : 10)),
     idle_timeout: 20,
     connect_timeout: 10,
     prepare: !pooled,
