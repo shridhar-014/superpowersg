@@ -21,7 +21,7 @@
   function rupees(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
   function track(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) { /* ignore */ } }
 
-  /* ---------- CSV (same format as the B2B data files) ---------- */
+  /* ---------- CSV (plain spreadsheet format) ---------- */
   function parseCSV(text) {
     var rows = [], row = [], field = "", inQ = false;
     text = text.replace(/^﻿/, "");
