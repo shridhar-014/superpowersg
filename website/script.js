@@ -11,19 +11,40 @@
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Mobile nav ---------- */
+  /* ---------- Nav: solid bar once the page scrolls ---------- */
   var nav = $(".nav");
+  if (nav) {
+    var navTicking = false;
+    var setSolid = function () {
+      nav.classList.toggle("is-solid", window.scrollY > 12);
+      navTicking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!navTicking) { requestAnimationFrame(setSolid); navTicking = true; }
+    }, { passive: true });
+    setSolid();
+  }
+
+  /* ---------- Mobile nav (full-screen menu) ---------- */
   var burger = $("#navBurger");
-  if (burger) {
-    burger.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+  if (burger && nav) {
+    var setMenu = function (open) {
+      nav.classList.toggle("open", open);
+      document.documentElement.classList.toggle("menu-open", open);
       burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    burger.addEventListener("click", function () {
+      setMenu(!nav.classList.contains("open"));
     });
     $$(".nav-links a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        nav.classList.remove("open");
-        burger.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); burger.focus(); }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1040 && nav.classList.contains("open")) setMenu(false);
     });
   }
 
@@ -75,21 +96,6 @@
     toast("Thanks! Your message is in — we'll get back to you soon. 🏆");
     if (history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
   }
-
-  /* ---------- Scroll progress drives the aurora background ---------- */
-  (function scrollAurora() {
-    var doc = document.documentElement;
-    var ticking = false;
-    function update() {
-      var max = doc.scrollHeight - window.innerHeight;
-      doc.style.setProperty("--scroll", max > 0 ? (window.scrollY / max).toFixed(4) : 0);
-      ticking = false;
-    }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-    update();
-  })();
 
   /* ---------- Lightbox: tap a gallery photo to enlarge ---------- */
   (function lightbox() {

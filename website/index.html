@@ -9,7 +9,7 @@
   <meta name="description" content="Sportswear manufacturer & sports equipment supplier in India since 1997. Custom team jerseys, school & college sports uniforms, tracksuits, athleisure and equipment for every sport. Stores in Ranchi & Kolkata.">
   <meta name="keywords" content="sportswear manufacturer India, sports equipment supplier India, custom teamwear, team uniform manufacturer, sports jersey manufacturer, cricket jersey manufacturer, football jersey manufacturer, tracksuit manufacturer, school sports uniforms, sublimation sportswear, sports goods dealer, sports kit supplier, athletic wear manufacturer, gym wear, activewear, school sports equipment, academy sports equipment, institutional sports supplier, sports uniform supplier Ranchi, sports shop Kolkata, Jaypee Sports">
   <link rel="canonical" href="https://jaypeesports.in/">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#0c0c0e">
   <meta property="og:site_name" content="Jaypee Sports">
   <meta property="og:title" content="Jaypee Sports — Sportswear &amp; Sports Equipment Manufacturer in India">
   <meta property="og:description" content="Custom team jerseys, uniforms, tracksuits and sports equipment for every sport — manufactured in India since 1997. Quality Par Excellence.">
@@ -24,9 +24,9 @@
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/brand/wordmark.svg" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261213a">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/teamwear/showcase-2.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=20261220a">
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0HHJSJ3TM8"></script>
   <script>
@@ -104,81 +104,67 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Clean sporty background: stadium track lanes (CSS-only, zero JS) -->
-  <div class="bg-track" aria-hidden="true">
-    <span class="lane l1"></span><span class="lane l2"></span><span class="lane l3 lane-ember"></span><span class="lane l4"></span><span class="lane l5"></span>
-  </div>
-
-  <!-- Grain overlay (premium gradient + film grain) -->
-  <div class="grain" aria-hidden="true"></div>
-
-  <!-- Sketch athletes band (from the brand's background concept) -->
-  <div class="bg-sketch" aria-hidden="true"></div>
-
   <!-- ============ NAV ============ -->
-  <header class="nav glass" id="top">
+  <header class="nav" id="top">
     <a class="nav-brand" href="#top">
-      <img class="nav-logo" src="assets/brand/jp-logo.svg" alt="Jaypee Sports" width="595" height="270">
+      <img class="nav-logo" src="assets/brand/jp-logo-white.svg" alt="Jaypee Sports" width="595" height="270">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#clients">Clients</a>
-      <a href="#products">Products</a>
-      <a href="shop.html">Shop</a>
       <a href="#teamwear">Teamwear</a>
+      <a href="shop.html">Shop</a>
+      <a href="#products">Products</a>
+      <a href="#clients">Clients</a>
+      <a href="#about">About</a>
+      <a href="#locations">Stores</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-primary nav-cta" href="#teamwear">Get a quote</a>
-    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </header>
 
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="home">
-      <img class="hero-watermark" src="assets/brand/jp-logo.svg" alt="" aria-hidden="true">
-      <div class="hero-copy">
-        <h1 class="reveal">
-          <span class="sr-only">Jaypee Sports — sportswear and sports equipment manufacturer in India</span>
-          <img class="hero-wordmark" src="assets/brand/wordmark.svg" alt="Jaypee Sports" width="374" height="82" fetchpriority="high">
+    <!-- ============ HERO: two equal doors ============ -->
+    <section class="hero band-dark" id="home">
+      <div class="hero-head wrap">
+        <p class="kicker rise" style="--i:0"><span>Jaypee Sports</span><span>Since 1997</span><span>Ranchi · Kolkata</span></p>
+        <h1 class="rise" style="--i:1">
+          <span class="sr-only">Jaypee Sports — sportswear and sports equipment manufacturer in India. </span>
+          Your complete <em>sports partner</em>
         </h1>
-        <p class="tagline reveal">
+        <div class="hero-aside rise" style="--i:2">
+          <p class="lede">
+            Premium sportswear, uniforms and equipment for every sport, and custom
+            teamwear manufactured for teams that mean business.
+          </p>
           <img class="tagline-img" src="assets/brand/tagline.svg" alt="Quality Par Excellence" width="679" height="75">
-        </p>
-        <p class="lede reveal">
-          Premium sportswear, uniforms and equipment for every sport, and custom
-          teamwear manufactured for teams that mean business.
-        </p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="shop.html">Shop online</a>
-          <a class="btn btn-ghost" href="#teamwear">Custom teamwear →</a>
         </div>
-        <ul class="hero-stats reveal" aria-label="Highlights">
-          <li><strong>Since 1997</strong><span>founded by sportspersons</span></li>
-          <li><strong>ISO</strong><span>9001:2008 certified</span></li>
-          <li><strong>3</strong><span>stores · 2 cities</span></li>
-        </ul>
       </div>
 
-      <!-- Interactive keep-ups game -->
-      <div class="hero-game glass reveal">
-        <div class="game-head">
-          <p class="game-title">Keep-Up Challenge</p>
-          <p class="game-best">Best: <span id="gameBest">0</span></p>
-        </div>
-        <canvas id="gameCanvas" aria-label="Keep-up football juggling game. Tap the ball to keep it in the air."></canvas>
-        <noscript><p class="game-hint">Enable JavaScript to play the keep-up game.</p></noscript>
-        <p class="game-hint">Tap the ball. Don't let it drop — rewards await. 🎁</p>
-        <p class="game-rewards">20 = 5% off · 40 = 10% off · 75 = 15% off custom teamwear</p>
-        <p class="game-reward-earned" id="gameReward" hidden></p>
-        <form class="game-claim" id="gameClaim" hidden>
-          <input class="field" type="email" id="claimEmail" placeholder="you@email.com" required aria-label="Email to receive your reward code" autocomplete="email">
-          <button class="btn btn-primary" type="submit">Get my code</button>
-        </form>
-        <p class="game-fine">Rewards apply to custom teamwear orders only · one per customer · codes expire at month end · offer may be changed or withdrawn anytime.</p>
+      <div class="doors">
+        <a class="door door-team" href="#teamwear">
+          <img class="door-media" src="assets/teamwear/showcase-2.jpg" alt="" width="1400" height="1050" fetchpriority="high">
+          <span class="door-tag">For teams</span>
+          <span class="door-title">Kit out your team</span>
+          <span class="door-sub">Custom jerseys and full kits for schools, colleges, academies, clubs and offices. Small squads welcome.</span>
+          <span class="btn btn-primary">Get a quote <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="door door-shop" href="shop.html">
+          <img class="door-media" src="assets/brand/gear-art.svg" alt="" width="900" height="900">
+          <span class="door-tag">For players</span>
+          <span class="door-title">Shop for yourself</span>
+          <span class="door-sub">Footballs, cricket bats, basketballs, jerseys, tracksuits and more. Order on WhatsApp in one tap.</span>
+          <span class="btn btn-primary">Shop now <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
       </div>
+
+      <ul class="hero-stats wrap" aria-label="Highlights">
+        <li><strong>Since 1997</strong><span>founded by sportspersons</span></li>
+        <li><strong>ISO</strong><span>9001:2008 certified</span></li>
+        <li><strong>3</strong><span>stores · 2 cities</span></li>
+      </ul>
     </section>
 
     <!-- Kinetic keyword band -->
@@ -188,56 +174,8 @@
       </div>
     </div>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
-      <div class="section-head reveal">
-        <p class="eyebrow">About us</p>
-        <h2>The story behind the <span class="grad-text">brand</span></h2>
-      </div>
-      <div class="about-grid">
-        <!-- PLACEHOLDER COPY: replace with the real story from "jaypee-sports-about-us.pdf" -->
-        <div class="glass card about-card reveal">
-          <p>
-            Jaypee Sports began with a simple, real problem. Quality sportswear was
-            hard to find — and what little existed wasn't built for regular use. For
-            our founders, sportspersons themselves, that was a daily challenge. So
-            they started making it themselves.
-          </p>
-          <p>
-            Teammates noticed the difference — in comfort, in durability, in how the
-            clothing held up — and word spread as players carried it to matches across
-            states. From just four sewing tables, the operation grew into a dedicated
-            manufacturing unit built to meet demand without compromising quality.
-          </p>
-          <p>
-            Today we're trusted by schools, teams and institutions across the state —
-            not just for supply, but for consistency. Our products are known to last:
-            used over years, not seasons. That promise has a name —
-            <em>Quality Par Excellence</em>.
-          </p>
-        </div>
-        <div class="about-points">
-          <div class="glass card point reveal">
-            <span class="point-ico grad-a" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M22 22H2V10l7-3v2l5-2v3h3l1-8h3l1 8v12zM12 9.95l-5 2V10l-3 1.32V20h16v-8h-8V9.95zM11 18h2v-4h-2v4zm-4 0h2v-4H7v4zm10-4h-2v4h2v-4z"/></svg></span>
-            <h3>Manufacturer first</h3>
-            <p>We don't just retail — we manufacture, so quality is in our hands end to end.</p>
-          </div>
-          <div class="glass card point reveal">
-            <span class="point-ico grad-b" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
-            <h3>Every sport, one roof</h3>
-            <p>Cricket to athletics, badminton to football — apparel and equipment for all of it.</p>
-          </div>
-          <div class="glass card point reveal">
-            <span class="point-ico grad-c" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.68 13.69 12 11.93l2.31 1.76-.88-2.85L15.75 9h-2.84L12 6.19 11.09 9H8.25l2.31 1.84-.88 2.85ZM20 10c0-4.42-3.58-8-8-8s-8 3.58-8 8c0 2.03.76 3.87 2 5.28V23l6-2 6 2v-7.72c1.24-1.41 2-3.25 2-5.28Zm-8-6c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6Z"/></svg></span>
-            <h3>Recognised quality</h3>
-            <p>ISO 9001:2008 certified · Jharkhand State Award for Outstanding Performance (SSI Unit), 2008.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CLIENTS (2 moving columns) ============ -->
-    <section class="section" id="clients">
+    <!-- ============ CLIENTS ============ -->
+    <section class="section band-paper" id="clients">
       <div class="section-head reveal">
         <p class="eyebrow">Our works</p>
         <h2>Our <span class="grad-text">clients</span></h2>
@@ -247,9 +185,9 @@
       <!--
         Real client logos extracted from "OUR CLIENTS 2.ps".
         To add more: drop a PNG/SVG into website/assets/clients/ and add a
-        <li> in BOTH lists below (second list keeps the loop seamless).
+        <li> in BOTH halves of the list below (second half keeps the loop seamless).
       -->
-      <div class="logo-strip glass reveal" aria-label="Client logos, scrolling">
+      <div class="logo-strip reveal" aria-label="Client logos, scrolling">
         <ul class="logo-row">
           <li class="logo-item"><img src="assets/clients/govt-of-jharkhand.png" alt="Government of Jharkhand" width="163" height="160" loading="lazy"></li>
           <li class="logo-item"><img src="assets/clients/indian-army.png" alt="Indian Army" width="186" height="144" loading="lazy"></li>
@@ -286,100 +224,145 @@
       </div>
     </section>
 
-    <!-- ============ WORLD STAGE (image placeholders) ============ -->
-    <section class="section" id="world-stage">
+    <!-- ============ ABOUT ============ -->
+    <section class="section band-chalk" id="about">
+      <div class="section-head reveal">
+        <p class="eyebrow">About us</p>
+        <h2>The story behind the <span class="grad-text">brand</span></h2>
+      </div>
+      <div class="about-grid">
+        <figure class="about-photo reveal">
+          <img src="assets/events/international-1.jpg" alt="Hockey squad in Jaypee kit" width="1400" height="1050" loading="lazy">
+          <figcaption>Since 1997</figcaption>
+        </figure>
+        <div class="about-card reveal">
+          <p>
+            Jaypee Sports began with a simple, real problem. Quality sportswear was
+            hard to find — and what little existed wasn't built for regular use. For
+            our founders, sportspersons themselves, that was a daily challenge. So
+            they started making it themselves.
+          </p>
+          <p>
+            Teammates noticed the difference — in comfort, in durability, in how the
+            clothing held up — and word spread as players carried it to matches across
+            states. From just four sewing tables, the operation grew into a dedicated
+            manufacturing unit built to meet demand without compromising quality.
+          </p>
+          <p>
+            Today we're trusted by schools, teams and institutions across the state —
+            not just for supply, but for consistency. Our products are known to last:
+            used over years, not seasons. That promise has a name —
+            <em>Quality Par Excellence</em>.
+          </p>
+        </div>
+      </div>
+      <div class="about-points">
+        <div class="point reveal">
+          <h3>Manufacturer first</h3>
+          <p>We don't just retail — we manufacture, so quality is in our hands end to end.</p>
+        </div>
+        <div class="point reveal">
+          <h3>Every sport, one roof</h3>
+          <p>Cricket to athletics, badminton to football — apparel and equipment for all of it.</p>
+        </div>
+        <div class="point reveal">
+          <h3>Recognised quality</h3>
+          <p>ISO 9001:2008 certified · Jharkhand State Award for Outstanding Performance (SSI Unit), 2008.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORLD STAGE ============ -->
+    <section class="section band-dark" id="world-stage">
       <div class="section-head reveal">
         <p class="eyebrow">On the world stage</p>
         <h2>Jaypee at the <span class="grad-text">games</span></h2>
         <p class="section-sub">Our sportswear at the National Games, international events and beyond. Tap any photo to enlarge.</p>
       </div>
-      <!--
-        PLACEHOLDER GALLERY: drop the final 8K photos in as
-        <img src="assets/events/commonwealth-games.jpg" alt="..." loading="lazy">
-        inside each figure. Tip: export web copies at ~2000px wide / WebP for fast
-        mobile loading — keep the 8K originals for print.
-      -->
-      <!-- Category assignment is provisional — re-sort captions/photos anytime -->
-      <div class="gallery reveal">
-        <figure class="gallery-tile glass has-photo">
-          <img src="assets/events/national-games-goa-2023.jpg" alt="Jharkhand team at the 37th National Games, Goa 2023" loading="lazy">
-          <figcaption><strong>National Games</strong><span>Goa 2023 · Team Jharkhand</span></figcaption>
-        </figure>
-        <figure class="gallery-tile glass has-photo">
-          <img src="assets/events/national-games-38th.jpg" alt="38th National Games" loading="lazy">
-          <figcaption><strong>National Games</strong><span>38th National Games</span></figcaption>
-        </figure>
-        <figure class="gallery-tile glass has-photo">
-          <img src="assets/events/national-games-podium.jpg" alt="Athletes on the podium at the National Games" loading="lazy">
-          <figcaption><strong>National Games</strong><span>On the podium</span></figcaption>
-        </figure>
-        <figure class="gallery-tile glass has-photo">
-          <img src="assets/events/national-games-jharkhand.jpg" alt="Team Jharkhand at the National Games" loading="lazy">
-          <figcaption><strong>National Games</strong><span>Team Jharkhand</span></figcaption>
-        </figure>
-        <figure class="gallery-tile glass has-photo">
-          <img src="assets/events/international-1.jpg" alt="Hockey squad in Jaypee kit" loading="lazy">
-          <figcaption><strong>International events</strong><span>Squad in Jaypee kit</span></figcaption>
-        </figure>
-        <figure class="gallery-tile glass has-photo">
+      <!-- Tip: export web copies at ~2000px wide for fast mobile loading; keep originals for print. -->
+      <div class="gallery gallery-mosaic reveal">
+        <figure class="gallery-tile has-photo">
           <img src="assets/events/international-2.jpg" alt="Team in Jaypee kit at an international event" loading="lazy">
           <figcaption><strong>International events</strong><span>Match-day squad</span></figcaption>
         </figure>
-        <figure class="gallery-tile glass has-photo">
+        <figure class="gallery-tile has-photo">
+          <img src="assets/events/national-games-38th.jpg" alt="38th National Games" loading="lazy">
+          <figcaption><strong>National Games</strong><span>38th National Games</span></figcaption>
+        </figure>
+        <figure class="gallery-tile has-photo">
+          <img src="assets/events/national-games-podium.jpg" alt="Athletes on the podium at the National Games" loading="lazy">
+          <figcaption><strong>National Games</strong><span>On the podium</span></figcaption>
+        </figure>
+        <figure class="gallery-tile has-photo">
+          <img src="assets/events/national-games-jharkhand.jpg" alt="Team Jharkhand at the National Games" loading="lazy">
+          <figcaption><strong>National Games</strong><span>Team Jharkhand</span></figcaption>
+        </figure>
+        <figure class="gallery-tile has-photo">
+          <img src="assets/events/international-1.jpg" alt="Hockey squad in Jaypee kit" loading="lazy">
+          <figcaption><strong>International events</strong><span>Squad in Jaypee kit</span></figcaption>
+        </figure>
+        <figure class="gallery-tile has-photo">
+          <img src="assets/events/national-games-goa-2023.jpg" alt="Jharkhand team at the 37th National Games, Goa 2023" loading="lazy">
+          <figcaption><strong>National Games</strong><span>Goa 2023 · Team Jharkhand</span></figcaption>
+        </figure>
+        <figure class="gallery-tile has-photo">
           <img src="assets/events/press-champions.jpg" alt="Newspaper coverage — Champions" loading="lazy">
           <figcaption><strong>In the press</strong><span>Champions — newspaper feature</span></figcaption>
         </figure>
-        <figure class="gallery-tile glass has-photo">
+        <figure class="gallery-tile has-photo">
           <img src="assets/events/team-jaypee-kit.jpg" alt="Team wearing Jaypee teamwear" loading="lazy">
           <figcaption><strong>Teams in Jaypee</strong><span>State &amp; club squads</span></figcaption>
         </figure>
       </div>
+      <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
     </section>
 
     <!-- ============ PRODUCTS ============ -->
-    <section class="section" id="products">
+    <section class="section band-paper" id="products">
       <div class="section-head reveal">
         <p class="eyebrow">Product range</p>
         <h2>Everything a team <span class="grad-text">needs</span></h2>
       </div>
       <div class="product-grid">
-        <article class="glass card product reveal">
-          <span class="product-ico grad-a" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 3 4 5l1.5 3.5 2-0.7V21h9V7.8l2 .7L20 5l-4-2c0 1.2-1.5 2.2-4 2.2S8 4.2 8 3Z"/></svg></span>
+        <article class="product has-media reveal">
+          <img class="product-media" src="assets/events/national-games-jharkhand.jpg" alt="" loading="lazy">
           <h3>Uniforms</h3>
           <p>Match-day and institutional uniforms — including school house T-shirts — for schools, colleges, clubs and corporates.</p>
         </article>
-        <article class="glass card product reveal">
-          <span class="product-ico grad-b" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9 1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg></span>
+        <article class="product has-media reveal">
+          <img class="product-media" src="assets/events/international-2.jpg" alt="" loading="lazy">
           <h3>Sportswear</h3>
           <p>Performance apparel engineered for training and competition.</p>
         </article>
-        <article class="glass card product reveal">
-          <span class="product-ico grad-c" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20.57 14.86 22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg></span>
+        <article class="product product-plain reveal">
           <h3>Athleisure</h3>
           <p>Everyday comfort with a sporting edge — from gym to street.</p>
         </article>
-        <article class="glass card product reveal">
-          <span class="product-ico grad-a" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21.6 18.2 13 11.75v-.91c1.65-.49 2.8-2.17 2.43-4.05-.26-1.31-1.3-2.4-2.61-2.7C10.54 3.57 8.5 5.3 8.5 7.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5c0 .84-.69 1.52-1.53 1.5-.54-.01-.97.45-.97.99v1.76L2.4 18.2c-.77.58-.36 1.8.6 1.8h18c.96 0 1.37-1.22.6-1.8z"/></svg></span>
+        <article class="product has-media reveal">
+          <img class="product-media" src="assets/events/team-jaypee-kit.jpg" alt="" loading="lazy">
           <h3>Track Suits</h3>
           <p>Warm-ups, travel kits and team tracks built to last seasons.</p>
         </article>
-        <article class="glass card product product-wide reveal">
-          <span class="product-ico grad-b" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M15.05 12.81 6.56 4.32a1.96 1.96 0 0 0-2.78 0c-.77.77-.77 2.01 0 2.78l8.49 8.49 2.78-2.78zm2.46 2.46-2.78 2.78 2.12 2.12c.77.77 2.01.77 2.78 0 .77-.77.77-2.01 0-2.78l-2.12-2.12zM18.5 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></span>
+        <article class="product product-wide product-gear reveal">
+          <img class="product-media" src="assets/brand/gear-art.svg" alt="" loading="lazy">
           <h3>Sports Equipment — every sport</h3>
           <p>Gear across disciplines, all under one roof.</p>
           <p class="sports-line">Cricket | Football | Hockey | Badminton | Athletics | Basketball | Volleyball | Tennis | Table&nbsp;Tennis | Kabaddi | Swimming &amp; more</p>
+          <a class="btn btn-primary" href="shop.html">Shop now <span class="arrow" aria-hidden="true">→</span></a>
         </article>
-        <article class="glass card product product-feature reveal">
-          <span class="product-ico grad-c" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3h-3z"/></svg></span>
-          <h3>Made to order</h3>
-          <p>Custom teamwear designed around your team's identity — from the first design consult to full squad delivery, manufactured in-house.</p>
-          <a class="btn btn-primary" href="#teamwear">How it works →</a>
+        <article class="product product-feature reveal">
+          <div>
+            <p class="product-tag">Custom teamwear</p>
+            <h3>Made to order</h3>
+            <p>Custom teamwear designed around your team's identity — from the first design consult to full squad delivery, manufactured in-house.</p>
+          </div>
+          <a class="btn btn-primary" href="#teamwear">How it works <span class="arrow" aria-hidden="true">→</span></a>
         </article>
       </div>
     </section>
 
     <!-- ============ CUSTOM TEAMWEAR ============ -->
-    <section class="section" id="teamwear">
+    <section class="section band-dark" id="teamwear">
       <div class="section-head reveal">
         <p class="eyebrow">Custom teamwear manufacturing</p>
         <h2>Made by <span class="grad-text">Jaypee Sports</span></h2>
@@ -389,85 +372,94 @@
         </p>
       </div>
 
-      <div class="pipeline glass reveal">
-        <div class="pipeline-head">
-          <span class="mono-label">// the process</span>
-          <span class="pipeline-status"><span class="pl-dot" aria-hidden="true"></span>IN-HOUSE</span>
-        </div>
-        <ol class="pipeline-flow">
-          <li class="pipe-node"><span class="pipe-n">01</span><div class="pipe-body"><h3>Consult</h3><p>Tell us your sport, squad size and budget.</p></div></li>
-          <li class="pipe-link" aria-hidden="true"><span class="pipe-pulse"></span></li>
-          <li class="pipe-node"><span class="pipe-n">02</span><div class="pipe-body"><h3>Design</h3><p>Our designers turn your identity into kit artwork.</p></div></li>
-          <li class="pipe-link" aria-hidden="true"><span class="pipe-pulse"></span></li>
-          <li class="pipe-node"><span class="pipe-n">03</span><div class="pipe-body"><h3>Sample</h3><p>Approve fabric, fit and print on a real sample.</p></div></li>
-          <li class="pipe-link" aria-hidden="true"><span class="pipe-pulse"></span></li>
-          <li class="pipe-node pipe-done"><span class="pipe-n">04</span><div class="pipe-body"><h3>Deliver</h3><p>Full squad kits, numbered and named, on time.</p></div></li>
-        </ol>
-        <div class="pipeline-bar"><span>STATUS · IN-HOUSE MANUFACTURING</span><span>4 STEPS</span></div>
-      </div>
+      <ol class="process reveal" aria-label="The process">
+        <li><span class="process-n" aria-hidden="true">01</span><h3>Consult</h3><p>Tell us your sport, squad size and budget.</p></li>
+        <li><span class="process-n" aria-hidden="true">02</span><h3>Design</h3><p>Our designers turn your identity into kit artwork.</p></li>
+        <li><span class="process-n" aria-hidden="true">03</span><h3>Sample</h3><p>Approve fabric, fit and print on a real sample.</p></li>
+        <li><span class="process-n" aria-hidden="true">04</span><h3>Deliver</h3><p>Full squad kits, numbered and named, on time.</p></li>
+      </ol>
+      <p class="process-note"><span class="pl-dot" aria-hidden="true"></span>In-house manufacturing · 4 steps</p>
 
-      <!--
-        PLACEHOLDER SHOWCASE: replace with the 8K teamwear photos when ready.
-        Use compressed web versions (~2000px WebP) for fast mobile loading.
-      -->
       <div class="gallery gallery-duo reveal">
-        <figure class="gallery-tile glass has-photo">
+        <figure class="gallery-tile has-photo">
           <img src="assets/teamwear/showcase-1.jpg" alt="Custom teamwear delivered to a squad" loading="lazy">
           <figcaption><strong>Teamwear showcase</strong><span>Made by Jaypee</span></figcaption>
         </figure>
-        <figure class="gallery-tile glass has-photo">
+        <figure class="gallery-tile has-photo">
           <img src="assets/teamwear/showcase-2.jpg" alt="Team in custom Jaypee kit" loading="lazy">
           <figcaption><strong>Kit close-ups</strong><span>Custom squad kit</span></figcaption>
         </figure>
       </div>
 
-      <!-- Enquiry form — posts to FormSubmit (see DEPLOYMENT.md to activate / change email) -->
-      <form class="glass enquiry reveal" id="enquiryForm" action="https://formsubmit.co/shridhar.govind14.sg@gmail.com" method="POST">
-        <h3>Start your custom kit</h3>
-        <p class="enquiry-sub">Fill this in and we'll get back to you with designs and pricing.</p>
+      <div class="enquiry-wrap">
+        <!-- Enquiry form — posts to FormSubmit (see DEPLOYMENT.md to activate / change email) -->
+        <form class="enquiry on-light reveal" id="enquiryForm" action="https://formsubmit.co/shridhar.govind14.sg@gmail.com" method="POST">
+          <h3>Start your custom kit</h3>
+          <p class="enquiry-sub">Fill this in and we'll get back to you with designs and pricing.</p>
 
-        <input type="hidden" name="_subject" value="New custom teamwear enquiry — jaypeesports.in">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" id="formNext" value="https://jaypeesports.in/?submitted=1#teamwear">
-        <input type="hidden" name="reward_code" id="rewardCode" value="">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="New custom teamwear enquiry — jaypeesports.in">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" id="formNext" value="https://jaypeesports.in/?submitted=1#teamwear">
+          <input type="hidden" name="reward_code" id="rewardCode" value="">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <div class="form-grid">
-          <label>Your name<input class="field" type="text" name="name" required autocomplete="name"></label>
-          <label>Phone / WhatsApp<input class="field" type="tel" name="phone" required autocomplete="tel"></label>
-          <label>Email<input class="field" type="email" name="email" autocomplete="email"></label>
-          <label>Team / institution<input class="field" type="text" name="team" required></label>
-          <label>Sport
-            <select class="field" name="sport">
-              <option>Cricket</option><option>Football</option><option>Hockey</option>
-              <option>Badminton</option><option>Athletics</option><option>Basketball</option>
-              <option>Volleyball</option><option>Kabaddi</option><option>Other / multiple</option>
-            </select>
+          <div class="form-grid">
+            <label>Your name<input class="field" type="text" name="name" required autocomplete="name"></label>
+            <label>Phone / WhatsApp<input class="field" type="tel" name="phone" required autocomplete="tel"></label>
+            <label>Email<input class="field" type="email" name="email" autocomplete="email"></label>
+            <label>Team / institution<input class="field" type="text" name="team" required></label>
+            <label>Sport
+              <select class="field" name="sport">
+                <option>Cricket</option><option>Football</option><option>Hockey</option>
+                <option>Badminton</option><option>Athletics</option><option>Basketball</option>
+                <option>Volleyball</option><option>Kabaddi</option><option>Other / multiple</option>
+              </select>
+            </label>
+            <label>Approx. quantity
+              <select class="field" name="quantity">
+                <option>Under 15</option><option>15–30</option><option>30–60</option><option>60+</option>
+              </select>
+            </label>
+          </div>
+          <label class="form-full">Anything else? (colours, deadline, budget)
+            <textarea class="field" name="message" rows="3"></textarea>
           </label>
-          <label>Approx. quantity
-            <select class="field" name="quantity">
-              <option>Under 15</option><option>15–30</option><option>30–60</option><option>60+</option>
-            </select>
-          </label>
-        </div>
-        <label class="form-full">Anything else? (colours, deadline, budget)
-          <textarea class="field" name="message" rows="3"></textarea>
-        </label>
-        <p class="reward-note" id="rewardNote" hidden>🎁 Game reward applied: <span></span></p>
-        <button class="btn btn-primary" type="submit">Send enquiry</button>
-        <p class="enquiry-fine">We typically reply within 1–2 working days.</p>
-      </form>
+          <p class="reward-note" id="rewardNote" hidden>🎁 Game reward applied: <span></span></p>
+          <button class="btn btn-primary" type="submit">Send enquiry <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="enquiry-fine">We typically reply within 1–2 working days.</p>
+        </form>
+
+        <!-- Interactive keep-ups game -->
+        <aside class="hero-game on-light reveal" aria-label="Keep-Up Challenge game">
+          <div class="game-head">
+            <p class="game-title">Keep-Up Challenge</p>
+            <p class="game-best">Best: <span id="gameBest">0</span></p>
+          </div>
+          <canvas id="gameCanvas" aria-label="Keep-up football juggling game. Tap the ball to keep it in the air."></canvas>
+          <noscript><p class="game-hint">Enable JavaScript to play the keep-up game.</p></noscript>
+          <p class="game-hint">Tap the ball. Don't let it drop — rewards await. 🎁</p>
+          <p class="game-rewards">20 = 5% off · 40 = 10% off · 75 = 15% off custom teamwear</p>
+          <p class="game-reward-earned" id="gameReward" hidden></p>
+          <form class="game-claim" id="gameClaim" hidden>
+            <input class="field" type="email" id="claimEmail" placeholder="you@email.com" required aria-label="Email to receive your reward code" autocomplete="email">
+            <button class="btn btn-primary" type="submit">Get my code</button>
+          </form>
+          <p class="game-fine">Rewards apply to custom teamwear orders only · one per customer · codes expire at month end · offer may be changed or withdrawn anytime.</p>
+        </aside>
+      </div>
     </section>
 
-    <!-- ============ E-COMMERCE COMING SOON ============ -->
-    <section class="section" id="store">
-      <div class="glass coming-soon reveal">
-        <p class="eyebrow">Online store</p>
-        <h2>Now <span class="grad-text">open</span></h2>
-        <p class="section-sub">Footballs, cricket bats, basketballs, jerseys, tracksuits and more. Pick your items and send the order to us on WhatsApp in one tap.</p>
+    <!-- ============ ONLINE STORE ============ -->
+    <section class="section band-ember" id="store">
+      <div class="store-panel reveal">
+        <div>
+          <p class="eyebrow">Online store</p>
+          <h2>Now <span class="grad-text">open</span></h2>
+          <p class="section-sub">Footballs, cricket bats, basketballs, jerseys, tracksuits and more. Pick your items and send the order to us on WhatsApp in one tap.</p>
+        </div>
         <div class="store-cta">
-          <a class="btn btn-primary" href="shop.html">Shop now →</a>
+          <a class="btn btn-primary" href="shop.html">Shop now <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="shop.html?c=Sportswear">Sportswear</a>
           <a class="btn btn-ghost" href="shop.html?c=Football">Football</a>
           <a class="btn btn-ghost" href="shop.html?c=Cricket">Cricket</a>
@@ -476,55 +468,49 @@
     </section>
 
     <!-- ============ LOCATIONS ============ -->
-    <section class="section" id="locations">
+    <section class="section band-chalk" id="locations">
       <div class="section-head reveal">
         <p class="eyebrow">Visit us</p>
         <h2>Our <span class="grad-text">stores</span></h2>
       </div>
       <div class="loc-grid">
-        <div class="glass card loc reveal">
-          <span class="loc-pin grad-a" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+        <div class="loc reveal">
           <h3>Ranchi — Doranda</h3>
           <p class="loc-addr">C/O Jaypee Sports, Bharti Compound, South Kusai, Doranda, Ranchi — 834002</p>
-          <a class="loc-map" href="https://www.google.com/maps/search/?api=1&amp;query=Jaypee+Sports,+Bharti+Compound,+South+Kusai,+Doranda,+Ranchi+834002" target="_blank" rel="noopener">Get directions →</a>
+          <a class="loc-map" href="https://www.google.com/maps/search/?api=1&amp;query=Jaypee+Sports,+Bharti+Compound,+South+Kusai,+Doranda,+Ranchi+834002" target="_blank" rel="noopener">Get directions <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="glass card loc reveal">
-          <span class="loc-pin grad-b" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+        <div class="loc reveal">
           <h3>Ranchi — Lalpur</h3>
           <p class="loc-addr">G-7, Kali Tower, Near Lalpur Thana, HV Road, Lalpur, Ranchi — 834001</p>
-          <a class="loc-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kali+Tower,+Near+Lalpur+Thana,+HV+Road,+Lalpur,+Ranchi+834001" target="_blank" rel="noopener">Get directions →</a>
+          <a class="loc-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kali+Tower,+Near+Lalpur+Thana,+HV+Road,+Lalpur,+Ranchi+834001" target="_blank" rel="noopener">Get directions <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <div class="glass card loc reveal">
-          <span class="loc-pin grad-c" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+        <div class="loc reveal">
           <h3>Kolkata — Gopalpur</h3>
           <p class="loc-addr">Siddha Pines, Natunpara, Bablatala, Gopalpur 1, Kolkata — 700136</p>
-          <a class="loc-map" href="https://www.google.com/maps/search/?api=1&amp;query=Siddha+Pines,+Natunpara,+Bablatala,+Gopalpur,+Kolkata+700136" target="_blank" rel="noopener">Get directions →</a>
+          <a class="loc-map" href="https://www.google.com/maps/search/?api=1&amp;query=Siddha+Pines,+Natunpara,+Bablatala,+Gopalpur,+Kolkata+700136" target="_blank" rel="noopener">Get directions <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="section" id="contact">
+    <section class="section band-dark" id="contact">
       <div class="section-head reveal">
         <p class="eyebrow">Contact us</p>
         <h2>Get in <span class="grad-text">touch</span></h2>
       </div>
       <div class="contact-grid">
-        <a class="glass card contact-card reveal" href="tel:+919155142770">
-          <span class="point-ico grad-a" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
-          <h3>Call</h3>
-          <p class="loc-addr">+91 91551 42770</p>
+        <a class="contact-card reveal" href="tel:+919155142770">
+          <h3><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>Call</h3>
+          <p class="contact-value">+91 91551 42770</p>
         </a>
         <!-- WhatsApp uses the phone number for now; swap href when the business link arrives -->
-        <a class="glass card contact-card reveal" href="https://wa.me/919155142770" rel="noopener">
-          <span class="point-ico grad-b" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
-          <h3>WhatsApp</h3>
-          <p class="loc-addr">Chat with the team</p>
+        <a class="contact-card reveal" href="https://wa.me/919155142770" rel="noopener">
+          <h3><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>WhatsApp</h3>
+          <p class="contact-value">Chat with the team</p>
         </a>
-        <a class="glass card contact-card reveal" href="mailto:Jaypeesports@gmail.com">
-          <span class="point-ico grad-c" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#4285f4" d="M1.636 20.364h3.819V11.09L0 7.273v11.455c0 .904.732 1.636 1.636 1.636z"/><path fill="#34a853" d="M18.545 20.364h3.819c.904 0 1.636-.732 1.636-1.636V7.273l-5.455 3.818z"/><path fill="#fbbc04" d="M18.545 4.91v6.18L24 7.273V5.727c0-2.023-2.309-3.177-3.927-1.963z"/><path fill="#ea4335" d="M5.455 11.09V4.91L12 9.818l6.545-4.909v6.182L12 16z"/><path fill="#c5221f" d="M0 5.727v1.546l5.455 3.818V4.909L3.927 3.764C2.309 2.55 0 3.704 0 5.727z"/></svg></span>
-          <h3>Email</h3>
-          <p class="loc-addr">Jaypeesports@gmail.com</p>
+        <a class="contact-card reveal" href="mailto:Jaypeesports@gmail.com">
+          <h3><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>Email</h3>
+          <p class="contact-value is-email">Jaypeesports@gmail.com</p>
         </a>
       </div>
     </section>
@@ -533,7 +519,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="footer-brand">
-      <img class="footer-logo" src="assets/brand/jp-logo.svg" alt="Jaypee Sports" width="595" height="270" loading="lazy">
+      <img class="footer-logo" src="assets/brand/jp-logo-white.svg" alt="Jaypee Sports" width="595" height="270" loading="lazy">
       <img class="footer-tagline" src="assets/brand/tagline.svg" alt="Quality Par Excellence" width="679" height="75" loading="lazy">
     </div>
     <nav class="footer-links" aria-label="Footer">
@@ -555,17 +541,17 @@
     <p class="footer-fine">© <span id="year">2026</span> Jaypee Sports Sales Pvt. Ltd. · Ranchi · Kolkata · jaypeesports.in</p>
   </footer>
 
-  <div class="toast glass" id="toast" role="status" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
 
   <!-- Photo lightbox -->
   <div class="lightbox" id="lightbox" hidden>
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">×</button>
     <figure>
       <img id="lightboxImg" src="" alt="">
       <figcaption id="lightboxCap"></figcaption>
     </figure>
   </div>
 
-  <script src="script.js?v=20260616a" defer></script>
+  <script src="script.js?v=20261220a" defer></script>
 </body>
 </html>
