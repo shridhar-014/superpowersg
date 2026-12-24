@@ -127,7 +127,7 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .go:hover svg, .tile:hover .tile-go svg { transform: translateX(4px); } }
 @media (min-width: 64em), (min-width: 40em) and (max-height: 500px) {
   .hero { display: block; min-height: clamp(560px, 87vh, 900px); padding: 0; }
-  .hero picture { position: absolute; top: calc(var(--hdr) + 13px); bottom: 0; left: 69.6%; display: block; width: auto; min-height: 0; aspect-ratio: 1382 / 1402; transform: translateX(-50%); }
+  .hero picture { position: absolute; top: calc(var(--hdr) + 13px); bottom: 0; left: 69.6%; display: block; width: auto; min-height: 0; aspect-ratio: 1820 / 1426; transform: translateX(-59.3%); }
   .hero-copy { position: absolute; left: 10%; top: 47%; justify-items: start; padding: 0; }
   .hero h1 img { width: clamp(208px, 21.9vw, 380px); }
   .hero-go { justify-content: flex-start; gap: 8px 34px; margin-top: 34px; }
@@ -154,7 +154,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .wear-all { display: none; }
 noscript .note { margin-top: 16px; }
 @media (max-width: 47.9375em) { #sportswear .filters { order: 3; width: 100%; } }
-@media (min-width: 48em) { .wear-top { display: none; } .wear-all { display: flex; justify-content: flex-end; margin-top: 18px; } #sportswear { padding-bottom: 0; } #sports { padding-top: 34px; } }
+@media (min-width: 48em) { .wear-top { display: none; } .wear-all { display: flex; justify-content: flex-end; margin-top: 18px; } #sportswear { padding-bottom: 0; } }
 
 /* ---------- Product tiles ---------- */
 .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--gap); }
@@ -192,25 +192,30 @@ noscript .note { margin-top: 16px; }
 @media (min-width: 48em) { .row[aria-busy="true"] > li::after { height: 134px; } }
 .row > .row-note { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 24px; background: var(--well); }
 
-/* ---------- Sport rail ---------- */
-.rail-btns { display: flex; gap: 8px; }
-.rail-btns button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: var(--white); }
-.rail-btns button:hover:not(:disabled) { border-color: var(--ink); background: var(--ink); color: #fff; }
-.rail-btns button:disabled { color: var(--rule); cursor: default; }
-.rail-btns svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.rail { display: grid; grid-auto-flow: column; grid-auto-columns: 66%; gap: var(--gap); margin-inline: calc(-1 * var(--gut)); padding: 4px var(--gut); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); scrollbar-width: none; }
-.rail::-webkit-scrollbar { display: none; }
-@media (min-width: 37.5em) { .rail { grid-auto-columns: 38%; } }
-@media (min-width: 64em) { .rail { grid-auto-columns: calc((100% - 3 * var(--gap)) / 4); margin-inline: -4px; padding: 4px; scroll-padding-inline: 4px; } }
-.rail li { scroll-snap-align: start; }
-.sport { --as: #587192; --af: #dae1ee; --al: #e9eef7; position: relative; display: block; aspect-ratio: 4 / 5; background: #13294f; color: #fff; text-decoration: none; overflow: hidden; }
-.sport .art { position: absolute; left: 11%; top: 8.5%; width: 78%; height: 62.4%; transition: transform .3s; }
-.sport img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .sport:hover .art { transform: scale(1.04); } }
-.sport b { position: absolute; left: 8%; right: 6%; bottom: 6%; font: 700 1.5rem/1 var(--head); text-transform: uppercase; }
-.sport:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-@media (min-width: 48em) { .sport b { left: 6%; font-size: 2.125rem; } }
-.sport-cricket { background: #2c4770; } .sport-basketball { background: #3a5364; } .sport-volleyball { background: #122039; } .sport-hockey { background: #1d4152; }
+/* ---------- Full-width photo pairs ----------
+   Two square photos side by side from edge to edge, one per row on phones.
+   Title, one line and a button sit at the bottom left over a soft shade. */
+.panels-title { padding: 30px var(--gut) 20px; }
+.panels { display: grid; }
+.panel { --ring: #fff; position: relative; display: flex; align-items: flex-end; min-width: 0; min-height: min(100vw, 560px); padding: 40px var(--gut) 28px; background: var(--navy); color: var(--white); overflow: hidden; }
+.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(5 12 26 / .82), rgb(5 12 26 / .5) 28%, rgb(5 12 26 / 0) 62%); pointer-events: none; }
+.panel-copy { position: relative; z-index: 1; max-width: 27em; }
+.panel h2, .panel h3 { font: 700 clamp(2rem, 9.2vw, 2.5rem)/1 var(--head); text-transform: uppercase; }
+.panel p { margin-top: 10px; font-size: 1rem; line-height: 1.5; }
+.panel .btn { margin-top: 20px; min-width: 132px; }
+@media (min-width: 48em) {
+  .panels-title { padding: 40px var(--gut) 31px; }
+  .panels { grid-template-columns: 1fr 1fr; }
+  .panel { min-height: 0; aspect-ratio: 1; padding: 40px clamp(24px, 2.6vw, 44px) clamp(28px, 2.8vw, 48px); }
+  .panel h2, .panel h3 { font-size: clamp(2.25rem, 3.4vw, 3.5rem); }
+  .panel p { font-size: clamp(1rem, 1.2vw, 1.1875rem); }
+  .panel .btn { margin-top: 24px; min-width: 150px; min-height: 52px; font-size: 1rem; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .panel img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .panel:hover img { transform: scale(1.025); }
+}
 
 /* ---------- Custom teamwear feature ---------- */
 .kit { --ring: #fff; position: relative; background: var(--navy); color: var(--white); overflow: hidden; }
@@ -246,19 +251,6 @@ noscript .note { margin-top: 16px; }
   .steps b { gap: 18px; font-size: 2.0625rem; }
   .steps i { font-size: 1.125rem; }
 }
-
-/* ---------- Inside Jaypee ---------- */
-.inside { display: grid; gap: 16px; }
-@media (min-width: 48em) { .inside { grid-template-columns: 1fr 1fr; gap: var(--gap); padding-bottom: 28px; } }
-.place { --ring: #fff; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: 310px; padding: 22px; background: #314052; color: #fff; overflow: hidden; }
-.place h3 { position: relative; font: 700 1.875rem/1 var(--head); text-transform: uppercase; }
-.place .btn { position: relative; margin-top: 14px; min-width: 130px; }
-.place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.place-slot { position: absolute; inset: 0; display: grid; place-items: center; }
-.place-slot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.place-slot line { stroke: #6b7a8c; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.place-slot span { position: relative; margin-bottom: 18%; padding: 14px 22px; background: #314052; font-size: .875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
-@media (min-width: 48em) { .place { min-height: 0; aspect-ratio: 638 / 485; padding: 22px 22px 32px; } .place h3 { font-size: 2.75rem; } .place .btn { min-width: 158px; } .place-slot span { margin-bottom: 12%; font-size: 1.1875rem; } }
 
 /* ---------- Footer ---------- */
 .ftr { --ring: #fff; padding: 36px var(--gut) calc(26px + env(safe-area-inset-bottom)); background: var(--ink); color: #c7d2de; }

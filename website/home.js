@@ -1,4 +1,4 @@
-/* Jaypee Sports: home page product rows and sport rail. Prices always come from data/shop.csv. */
+/* Jaypee Sports: home page product rows. Prices always come from data/shop.csv. */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
@@ -107,22 +107,4 @@
     });
   }
   start();
-
-  /* ---------- Sport rail: native scrolling, with buttons that stop at each end ---------- */
-  var rail = $("#rail"), prev = $("#railPrev"), next = $("#railNext");
-  function ends() {
-    var max = rail.scrollWidth - rail.clientWidth;
-    prev.disabled = rail.scrollLeft <= 4;
-    next.disabled = rail.scrollLeft >= max - 4;
-  }
-  function move(dir) {
-    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var a = rail.children[0].getBoundingClientRect(), b = rail.children[1].getBoundingClientRect();
-    rail.scrollBy({ left: dir * (b.left - a.left), behavior: calm ? "auto" : "smooth" });
-  }
-  prev.addEventListener("click", function () { move(-1); });
-  next.addEventListener("click", function () { move(1); });
-  rail.addEventListener("scroll", ends, { passive: true });
-  window.addEventListener("resize", ends);
-  ends();
 })();
