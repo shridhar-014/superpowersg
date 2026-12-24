@@ -73,6 +73,38 @@
     return true;
   }
 
+  /* ---------- Header: the title and photo follow the chosen category ----------
+     name in the product list: [photo in assets/look, the part of the photo to show] */
+  var SCENES = {
+    All: ["all-sports", "50% 46%"],
+    Football: ["sport-football", "50% 34%"],
+    Cricket: ["sport-cricket", "50% 38%"],
+    Basketball: ["sport-basketball", "50% 14%"],
+    Volleyball: ["sport-volleyball", "50% 18%"],
+    Hockey: ["sport-hockey", "50% 48%"],
+    Sportswear: ["teamwear-huddle", "50% 50%"],
+    "School Uniforms": ["teamwear-stitch", "50% 34%"]
+  };
+  var scene = "", sceneBox = $("#shopPhoto"), sceneTitle = $("#shopTitle");
+  function showScene() {
+    var known = Object.prototype.hasOwnProperty.call(SCENES, state.cat), pick = known ? SCENES[state.cat] : SCENES.All, at = "assets/look/" + pick[0];
+    sceneTitle.textContent = known && state.cat !== "All" ? state.cat : "Shop";
+    if (scene === pick[0]) return;
+    scene = pick[0];
+    var img = new Image(1600, 1600), old = sceneBox.querySelectorAll("img");
+    img.alt = "";
+    img.decoding = "async";
+    img.fetchPriority = "high";
+    img.style.objectPosition = pick[1];
+    img.sizes = "(min-width: 48em) 62vw, 100vw";
+    img.srcset = at + "-720.webp 720w, " + at + "-1080.webp 1080w, " + at + "-1600.webp 1600w";
+    img.src = at + "-1080.webp";
+    /* the old photo stays until the new one is ready, so the header never goes blank */
+    img.onload = function () { old.forEach(function (o) { o.remove(); }); };
+    sceneBox.appendChild(img);
+  }
+  showScene();
+
   /* ---------- Rendering: chips, grid ---------- */
   var grid = $("#grid"), chips = $("#chips"), resultLine = $("#resultLine"), empty = $("#empty");
 
@@ -88,6 +120,7 @@
   function renderChips() {
     var cats = categories();
     if (state.cat !== "All" && cats.list.indexOf(state.cat) === -1) state.cat = "All";
+    showScene();
     var hadFocus = chips.contains(document.activeElement), at = chips.scrollLeft, on;
     chips.textContent = "";
     [["All", products.length]].concat(cats.list.map(function (c) { return [c, cats.count[c]]; })).forEach(function (pair) {

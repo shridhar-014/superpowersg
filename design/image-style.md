@@ -18,12 +18,12 @@ The JP logo was tried on the kit and the owner chose to leave it off. It stays i
 | File (assets/look) | Place |
 |---|---|
 | wide-football | Shop by sport, first photo, grows to fill the screen |
-| sport-cricket, sport-basketball | Shop by sport, pair of squares |
+| sport-cricket, sport-basketball | Shop by sport, pair of squares. Also the shop header for that sport |
 | pop-volleyball, pop-hockey | Shop by sport, break out of their frames |
-| all-sports | Shop by sport, last photo, full screen |
-| teamwear-huddle, teamwear-stitch | Custom teamwear, full screen, the second slides over the first |
+| all-sports | Shop by sport, last photo, full screen. Also the header of Shop, Stores and Page not found |
+| teamwear-huddle, teamwear-stitch | Custom teamwear, full screen, the second slides over the first. Also the shop header for Sportswear and School Uniforms |
 | assets/hero/ball | The ball that drops out of the opening photo |
-| sport-football, sport-volleyball, sport-hockey | Not used now. Kept for the earlier all-squares version |
+| sport-football, sport-volleyball, sport-hockey | Shop header for that sport. Football is also the header of the Keep-Up Challenge |
 
 Each photo is saved at 720, 1080 and 1600 px. Full-screen photos also have a 1900 or 2048 px file.
 

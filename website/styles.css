@@ -295,6 +295,11 @@ noscript .note { margin-top: 16px; }
     .pop-copy { animation-name: slide; animation-range: cover 10% cover 46%; }
     .pop-out .pop-copy { --from: -14px; }
     @media (min-width: 64em) { .pop-up .pop-copy { --from: 70px; } .pop-out .pop-copy { --from: -70px; } }
+    .phead-photo img { inset: -6% 0; height: 112%; animation: head-drift linear both; animation-timeline: scroll(); animation-range: 0 70vh; }
+    .is-real .phead-photo img { inset: 0; height: 100%; }
+    .shop-card { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .photos img { animation: open linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .stores li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .steps li { position: relative; }
     .steps li::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--blue); transform-origin: 0 50%; animation: draw linear both; animation-timeline: view(); animation-range: entry 60% cover 38%; }
   }
@@ -315,6 +320,8 @@ noscript .note { margin-top: 16px; }
 @keyframes settle { from { transform: scale(1.16); } }
 @keyframes frame-up { from { clip-path: inset(0); } }
 @keyframes frame-out { from { clip-path: inset(0); } }
+@keyframes head-drift { to { translate: 0 5.2%; } }
+@keyframes open { from { clip-path: inset(9% 11%); } to { clip-path: inset(0); } }
 @keyframes slide { from { transform: translateX(var(--from, 14px)); } }
 @keyframes draw { from { transform: scaleX(0); } }
 @keyframes grow { from { clip-path: inset(0 var(--in-r, 24%) var(--in-b, 46%) 0); } to { clip-path: inset(0); } }
@@ -342,8 +349,8 @@ noscript .note { margin-top: 16px; }
   .kit-copy .btn { margin-top: 38px; min-width: 190px; min-height: 53px; font-size: 1.0625rem; }
 }
 .kit-top { padding-top: calc(var(--hdr) + env(safe-area-inset-top)); }
-.kit-top h1 { font-size: clamp(2.5rem, 12.2vw, 3.25rem); }
-@media (min-width: 48em) { .kit-top .kit-photo { top: var(--hdr); } .kit-top h1 { font-size: clamp(3rem, 5vw, 4.75rem); } }
+.kit-top h1 { font-size: min(15vw, 4.5rem); line-height: .9; }
+@media (min-width: 48em) { .kit-top .kit-photo { top: var(--hdr); } .kit-top { min-height: 640px; } .kit-top h1 { font-size: clamp(4rem, 8.6vw, 9rem); } }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 22px 16px; padding: 24px var(--gut) 34px; }
 .steps li { padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
 .steps b { display: flex; align-items: baseline; gap: 12px; font: 700 1.5rem/1.1 var(--head); text-transform: uppercase; }
@@ -389,6 +396,51 @@ noscript .note { margin-top: 16px; }
 .phead-slim h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
 .phead-slim p { margin-top: 10px; }
 @media (min-width: 48em) { .phead { padding-top: calc(var(--hdr) + 72px); padding-bottom: 60px; } .phead p { font-size: 1.1875rem; } .phead-slim { padding-top: calc(var(--hdr) + 40px); padding-bottom: 36px; } .phead-slim p { font-size: 1.0625rem; } }
+/* A photo behind the page title: full width on phones, the right side on larger screens */
+.has-photo { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-top: calc(var(--hdr) + clamp(64px, 13vh, 130px) + env(safe-area-inset-top)); overflow: hidden; overflow: clip; }
+.phead-photo { position: absolute; z-index: -1; inset: var(--hdr) 0 0; overflow: hidden; }
+.phead-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
+.phead h1 { overflow-wrap: anywhere; }
+.has-photo h1 { font-size: min(15vw, 4.5rem); line-height: .9; }
+.has-photo p { color: #fff; }
+/* The shade starts just above the title, so it covers the words however many lines they take */
+.has-photo h1 { border-image: linear-gradient(rgb(10 22 44 / 0), rgb(10 22 44 / .64) 72px, rgb(10 22 44 / .88) 150px) fill 0 / 0 / 72px 100vw 100vh; }
+/* Our story on phones: the whole squad stays visible, so the title sits under the photo */
+@media not all and (min-width: 48em) {
+  .has-photo.is-real { padding-top: calc(var(--hdr) + env(safe-area-inset-top)); }
+  .is-real .phead-photo { position: relative; inset: auto; width: calc(100% + 2 * var(--gut)); margin: 0 calc(-1 * var(--gut)) 22px; aspect-ratio: 1400 / 860; }
+  .is-real .phead-photo img { object-position: 50% 100%; }
+  .is-real .phead-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(10 22 44 / 0) 72%, var(--navy)); }
+  .is-real h1 { border-image: none; }
+}
+@media (min-width: 48em) {
+  .has-photo { min-height: 460px; padding-top: calc(var(--hdr) + 72px); }
+  .has-photo.phead-slim { min-height: 380px; padding-top: calc(var(--hdr) + 40px); }
+  .has-photo h1 { font-size: clamp(4rem, 8vw, 9rem); border-image: none; }
+  .has-photo:not(.is-real) h1 { max-width: 46vw; }
+  .phead-photo { left: 38%; }
+  .phead-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy), rgb(10 22 44 / .62) 28%, rgb(10 22 44 / 0) 60%); }
+  .has-photo > p { max-width: 24em; }
+}
+@media (min-width: 48em) and (max-height: 35.99em) {
+  .has-photo, .has-photo.phead-slim { min-height: 0; padding-top: calc(var(--hdr) + 32px); padding-bottom: 32px; }
+  .has-photo h1 { font-size: clamp(3.5rem, 7vw, 6rem); max-width: 46vw; }
+  .has-photo.is-real { min-height: 100vh; }
+}
+@media (min-width: 48em) and (min-height: 36em) {
+  .has-photo.is-real { min-height: min(calc(100vw * 760 / 1400 + var(--hdr)), 100vh); padding-bottom: 40px; }
+  .is-real .phead-photo { left: 0; }
+  .is-real .phead-photo img { object-position: 50% 100%; }
+  .is-real .phead-photo::after { background: linear-gradient(rgb(5 12 26 / 0) 46%, rgb(5 12 26 / .84) 88%); }
+}
+.story { display: grid; gap: 18px; }
+.story .prose p:first-child { font-size: 1.25rem; line-height: 1.5; font-weight: 600; }
+@media (min-width: 56.25em) {
+  .story { grid-template-columns: 1fr 1.5fr; gap: clamp(28px, 5vw, 80px); padding-block: 80px 60px; }
+  .story h2 { position: sticky; top: calc(var(--hdr) + 40px); align-self: start; font-size: clamp(3.5rem, 6.4vw, 7rem); line-height: .9; }
+  .story .prose { max-width: 42em; gap: 24px; }
+  .story .prose p:first-child { font-size: 1.625rem; line-height: 1.4; }
+}
 .prose { display: grid; gap: 18px; max-width: 38em; font-size: 1.0625rem; }
 .split { display: grid; gap: 28px clamp(28px, 5vw, 80px); }
 @media (min-width: 56.25em) { .split { grid-template-columns: 1fr 1.1fr; align-items: start; } }
@@ -400,6 +452,8 @@ noscript .note { margin-top: 16px; }
 .photos { display: grid; gap: 24px var(--gap); }
 @media (min-width: 37.5em) { .photos { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 64em) { .photos.three { grid-template-columns: repeat(3, 1fr); } }
+.photos.lead { grid-template-columns: 1fr; }
+@media (min-width: 37.5em) { .photos.lead { grid-template-columns: 1fr 1fr; } .photos.lead li:first-child { grid-column: 1 / -1; } .photos.lead li:first-child img { aspect-ratio: 16 / 9; } }
 .photos button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; }
 .photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .photos span { display: block; margin-top: 10px; font-weight: 600; }

@@ -7,10 +7,10 @@ Draft branch only. Not published. 18 Higgsfield credits used (see `image-style.m
 | Page | What it is |
 |---|---|
 | `index.html` | Opening photo, sportswear, shop by sport, equipment, custom teamwear. Large photos with movement that follows the scroll, as the owner asked: the ball drops out of the opening photo, football grows to fill the screen, volleyball and hockey break out of their frames, and the two teamwear photos slide over each other. The earlier version, all square pairs, is commit 3ff1aaa. "Inside Jaypee" was removed at the owner's request |
-| `shop.html` | The existing shop and WhatsApp order, restyled |
-| `teamwear.html` | Existing process text, kit photos and enquiry form |
-| `about.html` | Existing story, event photos and 15 client logos |
-| `stores.html` | Three stores and contact details |
+| `shop.html` | The existing shop and WhatsApp order, restyled. The header title and photo change with the chosen category (`SCENES` in `shop.js`) |
+| `teamwear.html` | Existing process text, kit photos and enquiry form. Large title over the real squad photo |
+| `about.html` | Opens on a real squad photo. Existing story, large event photos and 15 client logos |
+| `stores.html` | Three stores and contact details. The header shows equipment, not a store, until real store photos arrive |
 | `play.html` | Existing Keep-Up game and rewards |
 | `404.html` | Page not found |
 
@@ -47,5 +47,8 @@ message, form destination and field names, analytics ID, domain and hosting.
 - The page is complete without movement: checked with reduced motion on, and with a browser that does not support scroll movement.
 - Scrolling: no frame slower than 50 ms on a simulated phone with a 4x slower processor.
 - Speed, simulated: phone on slow 4G with a 4x slower processor, main picture in 1.7 s, no layout shift. Real phones not tested.
+
+- Other pages: headers and titles at seven sizes, text contrast over photos 4.5:1 or better for text and 3:1 or better for large titles, every shop category shows its own title and photo, wrong category names fall back to the full shop.
+- Speed of the other pages, simulated slow phone: main picture in 1.4 to 2.2 s, no layout shift. Tapping a shop category answers in under 0.2 s.
 
 Not tested: Safari and Firefox, real devices, screen readers, and a real enquiry reaching the inbox.
