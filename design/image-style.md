@@ -22,10 +22,20 @@ The JP logo was tried on the kit and the owner chose to leave it off. It stays i
 | pop-volleyball, pop-hockey | Shop by sport, break out of their frames |
 | all-sports | Shop by sport, last photo, full screen. Also the header of Shop, Stores and Page not found |
 | teamwear-huddle, teamwear-stitch | Custom teamwear, full screen, the second slides over the first. Also the shop header for Sportswear and School Uniforms |
-| assets/hero/ball | The ball that drops out of the opening photo |
+| assets/hero/hero-martial, hero-cricket, hero-football, hero-hockey, hero-basketball | The five opening slides. `wide` files are for computers and phones held sideways, `phone` files for upright phones |
+| assets/hero/ball, ball-cricket, ball-football, ball-hockey, ball-basketball | The ball that drops out of each opening slide |
 | sport-football, sport-volleyball, sport-hockey | Shop header for that sport. Football is also the header of the Keep-Up Challenge |
 
 Each photo is saved at 720, 1080 and 1600 px. Full-screen photos also have a 1900 or 2048 px file.
+
+## Opening slides
+
+These follow the opening photograph, not the square photos: a pure black studio, plain white kit, a cobalt light on the
+floor and one ball in the empty space above. No visible faces in the four new ones. The ball is painted out of each photo
+and laid back on top as its own file, so it can fall when the page is scrolled. To change a slide, edit the list at the
+top of `website/slides.js`. The four new photos are 2720 x 1536, Seedream 5.5, with the opening photograph attached.
+
+Marks that looked like a maker's label were painted out of the cricket photo (bat, glove, helmet, shoe).
 
 ## Out-of-frame photos
 
@@ -46,3 +56,5 @@ Attach two pictures: the opening photograph and the basketball square. Model use
 ## Credits used
 
 24 Dec 2026: 18 credits for 13 pictures (995.75 before, 977.75 after). Nine are on the site. Not used: two tests on another model, a hockey picture with two balls, and a second cricket idea.
+
+24 Dec 2026, opening slides: 7.5 credits for 5 pictures (977.75 before, 970.25 after): four slide photos and one sheet of four balls. All are on the site.

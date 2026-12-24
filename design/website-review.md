@@ -1,12 +1,13 @@
 # Website build from the design handoff: review notes
 
-Draft branch only. Not published. 18 Higgsfield credits used (see `image-style.md`). No form, order or message sent.
+Published on 24 Dec 2026 (commit a483838). The opening slides, signature and company details below are a later draft and are not published yet.
+25.5 Higgsfield credits used in all (see `image-style.md`). No form, order or message sent.
 
 ## Pages
 
 | Page | What it is |
 |---|---|
-| `index.html` | Opening photo, sportswear, shop by sport, equipment, custom teamwear. Large photos with movement that follows the scroll, as the owner asked: the ball drops out of the opening photo, football grows to fill the screen, volleyball and hockey break out of their frames, and the two teamwear photos slide over each other. The earlier version, all square pairs, is commit 3ff1aaa. "Inside Jaypee" was removed at the owner's request |
+| `index.html` | Five opening slides, sportswear, shop by sport, equipment, custom teamwear. Large photos with movement that follows the scroll, as the owner asked: the ball drops out of the opening photo, football grows to fill the screen, volleyball and hockey break out of their frames, and the two teamwear photos slide over each other. The earlier version, all square pairs, is commit 3ff1aaa. "Inside Jaypee" was removed at the owner's request |
 | `shop.html` | The existing shop and WhatsApp order, restyled. The header title and photo change with the chosen category (`SCENES` in `shop.js`) |
 | `teamwear.html` | Existing process text, kit photos and enquiry form. Large title over the real squad photo |
 | `about.html` | Opens on a real squad photo. Existing story, large event photos and 15 client logos |
@@ -35,6 +36,15 @@ message, form destination and field names, analytics ID, domain and hosting.
 - The home page photos are made with AI and show no real event, client or product. The real squad photo stays on `teamwear.html`.
 - Left out: four event pictures with TV or newspaper marks on them, and the ISO 9001:2008 claim.
 - "Jacket + lowers" and "Training & matches" come from the wireframe.
+
+## Opening slides, signature and company details (draft)
+
+- `slides.js` slides the five opening photos every 6 seconds: all sports, cricket, football, hockey, basketball. The Shop button follows the sport.
+- They wait while the pause button is on, the mouse or keyboard is on the buttons, a finger is on the photo, the page is scrolled past, or another tab is open. Visitors who asked for less movement get no automatic sliding. Without scripts the first photo shows.
+- The first photo loads as before. The other four load after the page is ready (about 190 KB on a phone). A photo that fails to load is passed over.
+- `assets/brand/signature.svg` is redrawn from the letterhead: the original letter shapes, set to the letterhead's slant, with its red brush stroke. Used in the opening section, the footer and Our story.
+- Footer: registered office and factory, GSTIN, CIN and MSME number, copied from the letterhead. The GSTIN's check letter is correct. NSIC and EIC registration are not mentioned, because current certificates were not seen.
+- Checked: 2,380 automatic checks, including slide timing, pause, swipe, keyboard, 22 screen sizes and where each ball lands.
 
 ## Tested (Chromium, local copy, outside traffic blocked)
 

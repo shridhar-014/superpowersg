@@ -18,7 +18,7 @@ Product photos: square, about 1000 px wide, plain light background, whole item v
 
 - Nine listings name two brands or models (for example "SG / Cosco", "Adidas / PUMA"). Which one is sold at that price?
 - Store opening hours.
-- Returns, delivery and payment rules. GST number.
+- Returns, delivery and payment rules. (GST number received on the letterhead, now in the footer.)
 - Quality certificate. The old site said ISO 9001:2008. That version of the standard has been withdrawn, so the claim is left out until there is a current certificate.
 
 ## Images made with Higgsfield

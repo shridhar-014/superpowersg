@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261224">
+  <link rel="stylesheet" href="styles.css?v=20261225">
   <script>
     /* Old bookmarks: sections that now have their own page */
     (function () {
@@ -44,6 +44,7 @@
         "@id": "https://jaypeesports.in/#org",
         "name": "Jaypee Sports",
         "legalName": "Jaypee Sports Sales Pvt. Ltd.",
+        "taxID": "20AAACJ3999A1ZX",
         "url": "https://jaypeesports.in/",
         "logo": "https://jaypeesports.in/assets/brand/apple-touch-icon.png",
         "slogan": "Quality Par Excellence",
@@ -165,7 +166,7 @@
 
     <!-- ============ 1. CAMPAIGN ============ -->
     <section class="hero" id="home">
-      <div class="hero-pic"><div class="hero-stage">
+      <div class="hero-pic" id="heroPic"><div class="hero-slide is-on"><div class="hero-stage">
         <div class="hero-clip">
           <picture>
             <source media="(min-width: 64em), (min-width: 40em) and (max-height: 500px)" type="image/avif" srcset="assets/hero/hero-martial-wide-910.avif 910w, assets/hero/hero-martial-wide-1820.avif 1820w" sizes="(min-width: 64em) min(62vw, 1050px), 60vw" width="1820" height="1426">
@@ -176,14 +177,15 @@
           </picture>
         </div>
         <img class="hero-ball" id="heroBall" src="assets/hero/ball.webp" alt="" width="360" height="360" decoding="async">
-      </div></div>
+      </div></div></div>
       <div class="hero-copy">
-        <h1><img src="assets/brand/tagline-white.svg" alt="Quality Par Excellence" width="620" height="67"></h1>
+        <h1><img src="assets/brand/signature.svg" alt="Quality par excellence" width="900" height="306"></h1>
         <div class="hero-go">
-          <a class="btn" href="#sportswear">Shop now</a>
+          <span class="hero-shop" id="heroShop"><a class="btn" href="#sportswear">Shop now</a></span>
           <a class="go" href="teamwear.html#quote">Custom teamwear <svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 8h19M14 2l6 6-6 6"/></svg></a>
         </div>
       </div>
+      <div class="hero-nav is-off" id="heroNav" role="group" aria-label="Opening photos"></div>
     </section>
 
     <!-- ============ 2. SPORTSWEAR (products come from data/shop.csv) ============ -->
@@ -324,7 +326,7 @@
   <footer class="ftr">
     <div class="ftr-in">
       <div class="ftr-lead">
-        <img src="assets/brand/jp-logo-white.svg" alt="Jaypee Sports" width="95" height="43" loading="lazy">
+        <p class="ftr-brand"><img class="ftr-logo" src="assets/brand/jp-logo-white.svg" alt="Jaypee Sports" width="95" height="43" loading="lazy"><img class="ftr-sign" src="assets/brand/signature.svg" alt="Quality par excellence" width="900" height="306" loading="lazy"></p>
         <h2>Order on WhatsApp</h2>
         <p>We confirm stock and price before payment.</p>
         <p><a href="https://wa.me/919155142770" target="_blank" rel="noopener">91551 42770</a></p>
@@ -348,6 +350,12 @@
       </nav>
     </div>
     <p class="ftr-about">Jaypee Sports Sales Pvt. Ltd. is a sportswear manufacturer and sports equipment supplier in India: custom team jerseys, school and college sports uniforms, tracksuits, athleisure, sublimation sportswear and equipment for cricket, football, hockey, badminton, basketball, volleyball, kabaddi, athletics, swimming and more.</p>
+    <dl class="ftr-co">
+      <div><dt>Registered office and factory</dt><dd>Bharti Compound, South Kusai, Doranda, Ranchi 834002, Jharkhand</dd></div>
+      <div><dt>GSTIN</dt><dd>20AAACJ3999A1ZX</dd></div>
+      <div><dt>CIN</dt><dd>U00265JH1997PTC007717</dd></div>
+      <div><dt>MSME</dt><dd>JH-20-0013393</dd></div>
+    </dl>
     <div class="ftr-end">
       <p>© <span id="year">2026</span> Jaypee Sports Sales Pvt. Ltd.</p>
       <p><a href="https://www.facebook.com/JaypeeSportsSalesPvtLtd" target="_blank" rel="noopener">Facebook</a></p>
@@ -357,8 +365,9 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <script src="catalogue.js?v=20261224" defer></script>
-  <script src="script.js?v=20261224" defer></script>
-  <script src="home.js?v=20261224" defer></script>
+  <script src="catalogue.js?v=20261225" defer></script>
+  <script src="script.js?v=20261225" defer></script>
+  <script src="slides.js?v=20261225" defer></script>
+  <script src="home.js?v=20261225" defer></script>
 </body>
 </html>
