@@ -1,12 +1,12 @@
 # Website build from the design handoff: review notes
 
-Draft branch only. Not published. No Higgsfield credits used. No form, order or message sent.
+Draft branch only. Not published. 18 Higgsfield credits used (see `image-style.md`). No form, order or message sent.
 
 ## Pages
 
 | Page | What it is |
 |---|---|
-| `index.html` | The seven sections of the wireframe |
+| `index.html` | Opening photo, sportswear, shop by sport, equipment, custom teamwear. Shop by sport and custom teamwear are full-width pairs of square photos, as the owner asked. "Inside Jaypee" was removed at the owner's request |
 | `shop.html` | The existing shop and WhatsApp order, restyled |
 | `teamwear.html` | Existing process text, kit photos and enquiry form |
 | `about.html` | Existing story, event photos and 15 client logos |
@@ -31,8 +31,8 @@ message, form destination and field names, analytics ID, domain and hosting.
 
 ## Choices made (please correct any that are wrong)
 
-- The handoff's reference picture is used as the hero. A flag-like sleeve badge was painted out.
-- The teamwear section uses the squad photo already on the live site.
+- The opening photo was remade at higher quality from the handoff's reference. Two small sleeve marks were painted out.
+- The home page photos are made with AI and show no real event, client or product. The real squad photo stays on `teamwear.html`.
 - Left out: four event pictures with TV or newspaper marks on them, and the ISO 9001:2008 claim.
 - "Jacket + lowers" and "Training & matches" come from the wireframe.
 
@@ -43,6 +43,7 @@ message, form destination and field names, analytics ID, domain and hosting.
 - Size needed before adding, order kept after reload and shared with the home page, pick-up hides the address, WhatsApp message content. The message was built but not sent.
 - Product list not loading, item missing, price missing, empty search.
 - Keyboard menu, search and order with Escape and focus return, reduced motion, automated WCAG 2.2 AA scan.
-- Speed, simulated: phone on slow 4G with a 4x slower processor, main picture in 1.3 s, no layout shift, taps answered in 32 to 112 ms. Real phones not tested.
+- Photo squares: exact half-width squares from 768 to 2560 px, full width on phones, every photo loads on slow 4G, and text contrast over the photos is 7:1 or better.
+- Speed, simulated: phone on slow 4G with a 4x slower processor, main picture in 1.6 s, no layout shift. Real phones not tested.
 
 Not tested: Safari and Firefox, real devices, screen readers, and a real enquiry reaching the inbox.

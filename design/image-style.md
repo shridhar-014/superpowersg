@@ -11,6 +11,7 @@ photograph (two martial artists in white under a football), so the whole site lo
 
 Framing: square, action in the upper and right part, darker lower left for the title, line and button.
 Never: logos, lettering, badges, other brands, smoke, neon, speed trails, or a picture shown as an exact product for sale.
+The JP logo was tried on the kit and the owner chose to leave it off. It stays in the header and footer.
 
 ## Where each photo is used
 
@@ -30,4 +31,8 @@ Each photo is saved at 720, 1080 and 1600 px.
 >
 > Square frame. The action sits in the upper and right two thirds. The lower-left quarter is darker and simple so white text can be placed there later. No visible face. Exactly one ball. Everything is unbranded: no logos, letters, numbers, badges, stripes, text, watermark, extra limbs.
 
-Attach two pictures: the opening photograph and the basketball square. Model used: Seedream 5.5 on Higgsfield, 2K, square.
+Attach two pictures: the opening photograph and the basketball square. Model used: Seedream 5.5 on Higgsfield, 2K, square, 1.5 credits each on 24 Dec 2026.
+
+## Credits used
+
+24 Dec 2026: 18 credits for 13 pictures (995.75 before, 977.75 after). Nine are on the site. Not used: two tests on another model, a hockey picture with two balls, and a second cricket idea.
