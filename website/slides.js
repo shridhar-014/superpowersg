@@ -21,7 +21,7 @@
   var hero = document.querySelector(".hero"), pic = document.getElementById("heroPic");
   if (!hero || !pic) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var at = 0, moving = 0, timer = 0, due = false, waiting = {};
+  var at = 0, moving = 0, timer = 0, edge = 0, due = false, waiting = {};
 
   function el(tag, cls) {
     var n = document.createElement(tag);
@@ -32,6 +32,7 @@
   /* ---------- Where each ball lands when the page is scrolled: on the line between photo and page ---------- */
   function aim() {
     var h = hero.getBoundingClientRect(), p = pic.getBoundingClientRect(), wide = h.width >= 1024;
+    edge = h.height * 0.15;
     SLIDES.forEach(function (s) {
       if (!s.box) return;
       var ball = s.box.querySelector(".hero-ball"), stage = ball.parentNode, w = parseFloat(getComputedStyle(ball).width);
@@ -124,7 +125,7 @@
     if (!due) go(n, 1);
   }
 
-  /* ---------- When to wait: page scrolled past, another tab, finger on the photo, or the keyboard pause button ---------- */
+  /* ---------- When to wait: page scrolled down (so a falling ball stays the same ball), another tab, finger on the photo, or the keyboard pause button ---------- */
   function hold(why, on) {
     if (!!waiting[why] === on) return;
     if (on) waiting[why] = true; else delete waiting[why];
@@ -139,7 +140,8 @@
     hero.querySelector(".hero-copy").appendChild(b);
   }
   document.addEventListener("visibilitychange", function () { hold("tab", document.hidden); });
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { hold("away", e[e.length - 1].intersectionRatio < 0.5); }, { threshold: [0, 0.5, 1] }).observe(hero);
+  function scrolled() { hold("away", window.scrollY > edge); }
+  window.addEventListener("scroll", scrolled, { passive: true });
 
   /* ---------- Swipe ---------- */
   var start = null, swiped = false;
@@ -191,6 +193,7 @@
     SLIDES.slice(1).forEach(build);
     aim();
     if (!calm.matches) addPause();
+    scrolled();
     count();
   }
   if (document.readyState === "complete") begin(); else window.addEventListener("load", begin);
