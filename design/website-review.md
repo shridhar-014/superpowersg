@@ -1,6 +1,6 @@
 # Website build from the design handoff: review notes
 
-Published on 24 Dec 2026 (commit a483838). The opening slides, signature and company details below are a later draft and are not published yet.
+Published on 24 Dec 2026 (commit a483838). The opening slides, signature and company details were published later the same day (commit f42eb2c). To go back to the version before the slides, use a483838.
 25.5 Higgsfield credits used in all (see `image-style.md`). No form, order or message sent.
 
 ## Pages
@@ -37,7 +37,7 @@ message, form destination and field names, analytics ID, domain and hosting.
 - Left out: four event pictures with TV or newspaper marks on them, and the ISO 9001:2008 claim.
 - "Jacket + lowers" and "Training & matches" come from the wireframe.
 
-## Opening slides, signature and company details (draft)
+## Opening slides, signature and company details
 
 - `slides.js` slides the five opening photos by itself, one every 3 seconds (`SECONDS` at the top of the file). The owner asked for no sport names and no slide controls, so none are shown. A finger can swipe the photos.
 - One "Shop now" button, the same on every slide, goes to the sportswear section.
