@@ -2,7 +2,7 @@
 
 The Shop page (jaypeesports.in/shop.html) reads every product from one
 spreadsheet: **`website/data/shop.csv`**. Whatever is in that file is what
-customers see. Customers pick items, then send the order to WhatsApp
+customers see. The home page takes its names, prices and photos from the same file. Customers pick items, then send the order to WhatsApp
 **+91 91551 42770**. You confirm the price, stock and delivery in the chat.
 
 ## Editing the spreadsheet
@@ -36,7 +36,14 @@ customers see. Customers pick items, then send the order to WhatsApp
 1. Go to `website/assets/products/` on GitHub and choose **Add file → Upload files**. Use JPG, PNG or WebP, about 1000 px wide, and simple file names like `nivia-football.jpg`.
 2. Type that exact file name into the product's **Image File** cell.
 
-Until a product has a photo, it shows a clean sport icon instead.
+Use a square photo on a plain light background. Until a product has a photo, the site shows a grey line drawing marked "Drawing".
+
+## The products on the home page
+
+The home page features eight items. They are listed by exact Item Name at the top of
+`website/home.js` (`PICKS` for sportswear, `GEAR` for equipment). If you rename one of those
+items in the spreadsheet, change it there too. If an item is deleted, out of stock or has no
+price, the home page shows the next in-stock item instead.
 
 ## Sharing links to a category
 
@@ -44,5 +51,6 @@ You can share a link that opens one category directly:
 - `jaypeesports.in/shop.html?c=Football`
 - `jaypeesports.in/shop.html?c=Sportswear`
 - `jaypeesports.in/shop.html?c=Cricket`
+- `jaypeesports.in/shop.html#order` opens the customer's saved order
 
 Use the category name exactly as it appears in the spreadsheet.

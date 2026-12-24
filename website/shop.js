@@ -1,15 +1,14 @@
-/* Jaypee Sports — Shop page
-   Products come from website/data/shop.csv (edit it like a spreadsheet).
+/* Jaypee Sports: shop page.
+   Products come from data/shop.csv through catalogue.js.
    Customers build an order here and send it to the shop on WhatsApp.
    No payments or personal data are handled by this page. */
 (function () {
   "use strict";
 
   var WHATSAPP = "919155142770";
-  var STORE_KEY = "jp-shop-order";
+  var STORE_KEY = JP.ORDER_KEY;
   var MAX_LINES = 30;
   var MAX_QTY = 99;
-  var IMG_OK = /^[\w.-]+\.(jpe?g|png|webp|avif)$/i;
 
   function $(s) { return document.querySelector(s); }
   function el(tag, cls, text) {
@@ -18,94 +17,10 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function rupees(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+  var rupees = JP.rupees;
   function track(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) { /* ignore */ } }
 
-  /* ---------- CSV (plain spreadsheet format) ---------- */
-  function parseCSV(text) {
-    var rows = [], row = [], field = "", inQ = false;
-    text = text.replace(/^﻿/, "");
-    for (var i = 0; i < text.length; i++) {
-      var c = text[i];
-      if (inQ) {
-        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; }
-        else field += c;
-      } else if (c === '"') { inQ = true; }
-      else if (c === ",") { row.push(field); field = ""; }
-      else if (c === "\n" || c === "\r") {
-        if (c === "\r" && text[i + 1] === "\n") i++;
-        row.push(field); field = "";
-        if (row.length > 1 || row[0] !== "") rows.push(row);
-        row = [];
-      } else field += c;
-    }
-    if (field !== "" || row.length) { row.push(field); rows.push(row); }
-    return rows;
-  }
-  function key(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); }
-  function toObjects(rows) {
-    if (!rows.length) return [];
-    var h = rows[0].map(key);
-    return rows.slice(1)
-      .filter(function (r) { return r.some(function (c) { return String(c).trim() !== ""; }); })
-      .map(function (r) { var o = {}; h.forEach(function (k, i) { o[k] = (r[i] || "").trim(); }); return o; });
-  }
-  function num(s) { var n = parseFloat(String(s || "").replace(/[^0-9.]/g, "")); return isNaN(n) ? 0 : n; }
-  function pipeList(s) { return String(s || "").split("|").map(function (x) { return x.trim(); }).filter(Boolean); }
-
-  function toProduct(r, i) {
-    var name = r.item_name;
-    var price = num(r.price_inr || r.price);
-    if (!name || !(price > 0)) return null;
-    var mrp = num(r.mrp_inr || r.mrp);
-    var stock = String(r.in_stock || "yes").toLowerCase();
-    var img = (r.image_file || "").trim();
-    return {
-      id: key(name),
-      order: i,
-      name: name,
-      category: r.category || "Other",
-      brand: r.brand || "",
-      price: price,
-      mrp: mrp > price ? mrp : 0,
-      sizes: pipeList(r.sizes),
-      desc: r.description || "",
-      image: IMG_OK.test(img) ? "assets/products/" + img : "",
-      inStock: !(stock === "no" || stock === "n" || stock === "0" || stock === "false"),
-      tag: r.tag || "",
-    };
-  }
-
-  /* ---------- Icons for products without a photo (static markup) ---------- */
-  var ICONS = {
-    football: '<circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.5 2.5-1.3 4.1H9.8l-1.3-4.1z"/><path d="M12 7.6V3M15.5 10.1l4.3-1.4M14.2 14.2l2.7 3.7M9.8 14.2l-2.7 3.7M8.5 10.1 4.2 8.7"/>',
-    basketball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c2.7 2.9 2.7 9.9 0 12.8M18.4 5.6c-2.7 2.9-2.7 9.9 0 12.8"/>',
-    volleyball: '<circle cx="12" cy="12" r="9"/><path d="M12 12c0-3.2 1-6.2 3.2-8.4M12 12c2.8 1.6 6 2 8.8 1.1M12 12c-2.8 1.6-4.8 4.1-5.7 7.2"/>',
-    cricket: '<path d="M14.8 3.2l6 6-8.4 8.4-6-6z"/><path d="M6.4 17.6 3 21"/><circle cx="6" cy="6" r="2.2"/>',
-    hockey: '<path d="M17.5 3 9 16.6c-.9 1.4-2.6 1.9-4 1.1-1.3-.7-1.8-2.2-1.2-3.5"/><circle cx="17.5" cy="18" r="2.2"/>',
-    shirt: '<path d="M8 3 4 5l1.5 3.5 2-.7V21h9V7.8l2 .7L20 5l-4-2c0 1.2-1.5 2.2-4 2.2S8 4.2 8 3Z"/>',
-    gear: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>',
-  };
-  function iconFor(category) {
-    var c = category.toLowerCase();
-    if (c.indexOf("football") > -1 || c.indexOf("soccer") > -1) return ICONS.football;
-    if (c.indexOf("basket") > -1) return ICONS.basketball;
-    if (c.indexOf("volley") > -1) return ICONS.volleyball;
-    if (c.indexOf("cricket") > -1) return ICONS.cricket;
-    if (c.indexOf("hockey") > -1) return ICONS.hockey;
-    if (/wear|uniform|jersey|shirt|apparel|track/.test(c)) return ICONS.shirt;
-    return ICONS.gear;
-  }
-  function placeholder(p) {
-    var ph = el("div", "shop-ph");
-    ph.setAttribute("aria-hidden", "true");
-    ph.innerHTML = '<svg viewBox="0 0 24 24">' + iconFor(p.category) + "</svg>";
-    ph.appendChild(el("span", null, p.category));
-    return ph;
-  }
-
   /* ---------- State ---------- */
-  var badImages = {};
   var products = [];
   var byId = {};
   var state = { cat: "All", q: "", sort: "featured" };
@@ -149,7 +64,7 @@
     var line = order.filter(function (l) { return l.id === p.id && l.size === size; })[0];
     if (line) line.qty = Math.min(MAX_QTY, line.qty + 1);
     else {
-      if (order.length >= MAX_LINES) { toast("Your order is full — send it, then start another."); return false; }
+      if (order.length >= MAX_LINES) { toast("Your order is full. Send it, then start another."); return false; }
       order.push({ id: p.id, size: size, qty: 1 });
     }
     saveOrder();
@@ -173,6 +88,7 @@
   function renderChips() {
     var cats = categories();
     if (state.cat !== "All" && cats.list.indexOf(state.cat) === -1) state.cat = "All";
+    var hadFocus = chips.contains(document.activeElement), at = chips.scrollLeft, on;
     chips.textContent = "";
     [["All", products.length]].concat(cats.list.map(function (c) { return [c, cats.count[c]]; })).forEach(function (pair) {
       var b = el("button", "shop-chip");
@@ -187,17 +103,16 @@
         syncURL();
       });
       chips.appendChild(b);
+      if (state.cat === pair[0]) on = b;
     });
+    /* keep the chosen category in view, and keep keyboard focus on it */
+    chips.scrollLeft = at;
+    if (on.offsetLeft < at || on.offsetLeft + on.offsetWidth > at + chips.clientWidth) chips.scrollLeft = on.offsetLeft - 60;
+    if (hadFocus) on.focus({ preventScroll: true });
   }
 
   function visibleProducts() {
-    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    var list = products.filter(function (p) {
-      if (state.cat !== "All" && p.category !== state.cat) return false;
-      if (!words.length) return true;
-      var hay = (p.name + " " + p.brand + " " + p.category + " " + p.desc + " " + p.tag).toLowerCase();
-      return words.every(function (w) { return hay.indexOf(w) > -1; });
-    });
+    var list = products.filter(function (p) { return JP.matches(p, state.cat, state.q); });
     var stockFirst = function (a, b) { return (b.inStock ? 1 : 0) - (a.inStock ? 1 : 0); };
     list.sort(function (a, b) {
       var s = stockFirst(a, b);
@@ -211,21 +126,10 @@
   }
 
   function card(p) {
-    var art = el("article", "glass shop-card" + (p.inStock ? "" : " is-out"));
+    var art = el("article", "shop-card" + (p.inStock ? "" : " is-out"));
 
-    var media = el("div", "shop-media");
-    if (p.image && !badImages[p.image]) {
-      var img = new Image();
-      img.src = p.image;
-      img.alt = p.name;
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.width = 600; img.height = 450;
-      img.addEventListener("error", function () { badImages[p.image] = true; media.replaceChild(placeholder(p), img); });
-      media.appendChild(img);
-    } else {
-      media.appendChild(placeholder(p));
-    }
+    var media = el("div", "well shop-media");
+    JP.fillWell(media, p, p.name);
     if (!p.inStock) media.appendChild(el("span", "shop-badge is-muted", "Out of stock"));
     else if (p.tag) media.appendChild(el("span", "shop-badge", p.tag));
     art.appendChild(media);
@@ -258,7 +162,7 @@
         select.addEventListener("change", function () { select.classList.remove("is-invalid"); });
         actions.appendChild(select);
       }
-      var add = el("button", "btn btn-primary shop-add", "Add");
+      var add = el("button", "btn btn-ink shop-add", "Add");
       add.type = "button";
       add.setAttribute("aria-label", "Add " + p.name + " to order");
       add.addEventListener("click", function () {
@@ -270,15 +174,15 @@
           return;
         }
         if (!addToOrder(p, size)) return;
-        toast("Added to your order" + (size ? " — size " + size : ""));
-        add.textContent = "Added ✓";
+        toast("Added to your order" + (size ? ", size " + size : ""));
+        add.textContent = "Added";
         add.classList.add("is-done");
         clearTimeout(add._t);
         add._t = setTimeout(function () { add.textContent = "Add"; add.classList.remove("is-done"); }, 1400);
       });
       actions.appendChild(add);
     } else {
-      var ask = el("a", "btn btn-ghost shop-add", "Ask on WhatsApp");
+      var ask = el("a", "btn btn-line shop-add", "Ask on WhatsApp");
       ask.href = waLink("Hello Jaypee Sports! Is this available? " + p.name);
       ask.target = "_blank";
       ask.rel = "noopener";
@@ -297,7 +201,11 @@
     grid.appendChild(frag);
     grid.setAttribute("aria-busy", "false");
     empty.hidden = list.length > 0;
-    if (!list.length) $("#askLink").href = waLink("Hello Jaypee Sports! Do you have " + (state.q || state.cat) + "?");
+    if (!list.length) {
+      $("#askLink").href = waLink("Hello Jaypee Sports! Do you have " + (state.q || state.cat) + "?");
+      var other = state.cat === "All" ? 0 : products.filter(function (p) { return JP.matches(p, "All", state.q); }).length;
+      $("#clearFilters").textContent = other ? "Show " + other + (other === 1 ? " match" : " matches") + " in all products" : "Show all products";
+    }
     var where = state.cat === "All" ? "" : " in " + state.cat;
     resultLine.textContent = list.length
       ? list.length + (list.length === 1 ? " product" : " products") + where + (state.q ? " for “" + state.q + "”" : "")
@@ -309,6 +217,7 @@
   function updateCounts(bump) {
     var t = orderTotals();
     orderCount.textContent = String(t.items);
+    orderCount.classList.toggle("is-zero", t.items === 0);
     orderBtn.setAttribute("aria-label", "Your order, " + t.items + (t.items === 1 ? " item" : " items"));
     bar.hidden = t.items === 0;
     barText.textContent = "View order · " + t.items + (t.items === 1 ? " item" : " items") + " · " + rupees(t.total);
@@ -388,6 +297,12 @@
     if (typeof drawer.close === "function") drawer.close();
     else drawer.removeAttribute("open");
   }
+  /* shop.html#order opens the order straight away, for links from other pages */
+  function openFromLink() { if (location.hash === "#order" && !drawer.open) openDrawer(); }
+  drawer.addEventListener("close", function () {
+    if (location.hash === "#order") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignore */ }
+  });
+  window.addEventListener("hashchange", openFromLink);
 
   function syncAddress() {
     var home = fDelivery.value === "Home delivery";
@@ -441,7 +356,7 @@
     a.remove();
     var t = orderTotals();
     track("whatsapp_order", { currency: "INR", value: t.total, items: t.items, delivery: fDelivery.value });
-    toast("WhatsApp is opening — press Send to place your order.");
+    toast("WhatsApp is opening. Press Send there to place your order.");
   });
 
   $("#clearOrder").addEventListener("click", function () {
@@ -467,7 +382,9 @@
   });
   sortSel.addEventListener("change", function () { state.sort = sortSel.value; renderGrid(); });
   $("#clearFilters").addEventListener("click", function () {
-    state.cat = "All"; state.q = ""; qInput.value = "";
+    var elsewhere = state.cat !== "All" && products.some(function (p) { return JP.matches(p, "All", state.q); });
+    state.cat = "All";
+    if (!elsewhere) { state.q = ""; qInput.value = ""; }
     renderChips(); renderGrid(); syncURL();
   });
 
@@ -480,35 +397,25 @@
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
   }
 
-  /* ---------- Footer year ---------- */
-  var year = $("#year");
-  if (year) year.textContent = String(new Date().getFullYear());
-
   /* ---------- Load products ---------- */
-  fetch("data/shop.csv?t=" + Date.now(), { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-    .then(function (text) {
-      var seen = {};
-      products = toObjects(parseCSV(text)).map(toProduct).filter(function (p) {
-        if (!p || seen[p.id]) return false;
-        seen[p.id] = true;
-        return true;
-      });
+  JP.load()
+    .then(function (list) {
+      products = list;
       products.forEach(function (p) { byId[p.id] = p; });
-      if (!products.length) throw new Error("empty");
       loadOrder();
       renderChips();
       renderGrid();
       updateCounts();
+      openFromLink();
     })
     .catch(function () {
       grid.textContent = "";
       grid.setAttribute("aria-busy", "false");
       chips.textContent = "";
-      var box = el("div", "glass shop-empty");
+      var box = el("div", "shop-empty");
       box.appendChild(el("h3", null, "We couldn't load the products just now"));
       box.appendChild(el("p", null, "Please refresh the page, or send us your order on WhatsApp."));
-      var a = el("a", "btn btn-primary", "Order on WhatsApp");
+      var a = el("a", "btn btn-wa", "Order on WhatsApp");
       a.href = waLink("Hello Jaypee Sports! I'd like to place an order.");
       a.target = "_blank"; a.rel = "noopener";
       box.appendChild(a);

@@ -66,37 +66,32 @@ There are only two one-time setups: **(A)** turn on GitHub Pages,
 
 ---
 
-## The enquiry forms (one time, ~1 minute)
+## The enquiry form (one time, ~1 minute)
 
-The "custom teamwear" form and the store-launch "Notify me" form send
-submissions to **shridhar.govind14.sg@gmail.com** via FormSubmit (a free
-form service — nothing to install).
+The custom teamwear form (`website/teamwear.html`) and the Keep-Up game reward
+(`website/play.html`) send to **shridhar.govind14.sg@gmail.com** through FormSubmit,
+a free form service.
 
-**Important:** the *first* time someone submits the form, FormSubmit
-emails you an **activation link**. Click it once, and all future
-submissions arrive straight to your inbox.
+**Important:** the first time a form is used on a new page, FormSubmit may email you an
+**activation link**. After publishing, send yourself one test enquiry and click the link
+if it arrives. After that, enquiries come straight to your inbox.
 
-To change the receiving email later, edit `website/index.html` and
-replace `shridhar.govind14.sg@gmail.com` in the two
-`action="https://formsubmit.co/..."` lines.
+To change the receiving email, edit `website/teamwear.html` (the
+`action="https://formsubmit.co/..."` line) and `website/game.js`.
 
----
+## The pages
 
-## Things waiting for your content (placeholders)
+| Page | File |
+|---|---|
+| Home | `index.html` |
+| Shop and order | `shop.html` (products: see `SHOP-GUIDE.md`) |
+| Custom teamwear and quote form | `teamwear.html` |
+| Our story, events, clients | `about.html` |
+| Stores and contact | `stores.html` |
+| Keep-Up Challenge | `play.html` |
 
-Search `index.html` for the word `PLACEHOLDER` — each spot is marked:
-
-| Section            | What's needed                                                            |
-|--------------------|--------------------------------------------------------------------------|
-| About us           | Real story from `jaypee-sports-about-us.pdf`                              |
-| Our works          | Client logos from `OUR CLIENTS.ps` — export each as **SVG or PNG** first (browsers cannot read `.ps` files) |
-| World stage        | Photos from Commonwealth / National / international games                |
-| Teamwear showcase  | The 8K kit photos (upload compressed ~2000px WebP copies for fast mobile loading; keep 8K originals offline) |
-| Store locations    | Addresses + phone numbers for Ranchi ×2, Kolkata ×1                       |
-| Contact            | Real phone, WhatsApp number and email                                     |
-
-Put images in `website/assets/` (create the folder) and follow the HTML
-comments in `index.html` — each one shows the exact line to use.
+Every page shares `styles.css`, `catalogue.js` and `script.js`. After changing one of them,
+raise the `?v=` number in the pages so visitors get the new copy.
 
 ---
 
