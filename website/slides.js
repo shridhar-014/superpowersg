@@ -1,33 +1,31 @@
 /* Jaypee Sports: the auto-sliding opening photos on the home page.
    The first photo is in index.html, so it shows at once. The others are added after the page has loaded.
+   There are no buttons or names on the slides: they change by themselves, and a finger can swipe them.
 
-   To add or change a slide, edit SLIDES:
-     name   the label under the photo
-     link   where the "Shop" button goes
+   SECONDS is the time from one slide to the next. To add or change a slide, edit SLIDES:
      file   picture name in assets/hero (hero-NAME-wide-*, hero-NAME-phone-*, ball-NAME.webp)
-     alt    one sentence describing the photo
+     alt    one sentence describing the photo, for people who cannot see it
      phone, wide   where the ball sits in the photo: left, top and width, in % of the photo
      size   how big the ball is when it lands, compared with a football */
 (function () {
   "use strict";
-  var SECONDS = 6;
+  var SECONDS = 3;
   var SLIDES = [
-    { name: "All sports", size: 1 },
-    { name: "Cricket", link: "shop.html?c=Cricket", file: "cricket", alt: "Batter in white, seen from behind, at the top of a lofted drive", phone: [19.446, 3.239, 3.794], wide: [39.928, 3.239, 2.377], size: 0.62 },
-    { name: "Football", link: "shop.html?c=Football", file: "football", alt: "Footballer in white in the middle of an overhead kick", phone: [43.282, 7.474, 9.393], wide: [55.083, 3.842, 6.337], size: 1 },
-    { name: "Hockey", link: "shop.html?c=Hockey", file: "hockey", alt: "Two hockey players in white, one leaping and one reaching low with the stick", phone: [46.089, 13.139, 3.596], wide: [56.977, 6.439, 2.426], size: 0.62 },
-    { name: "Basketball", link: "shop.html?c=Basketball", file: "basketball", alt: "Two basketball players in white, one leaping for the ball", phone: [31.278, 2.189, 8.558], wide: [47.888, 2.189, 5.361], size: 1.04 }
+    { size: 1 },
+    { file: "cricket", alt: "Batter in white, seen from behind, at the top of a lofted drive", phone: [19.446, 3.239, 3.794], wide: [39.928, 3.239, 2.377], size: 0.62 },
+    { file: "football", alt: "Footballer in white in the middle of an overhead kick", phone: [43.282, 7.474, 9.393], wide: [55.083, 3.842, 6.337], size: 1 },
+    { file: "hockey", alt: "Two hockey players in white, one leaping and one reaching low with the stick", phone: [46.089, 13.139, 3.596], wide: [56.977, 6.439, 2.426], size: 0.62 },
+    { file: "basketball", alt: "Two basketball players in white, one leaping for the ball", phone: [31.278, 2.189, 8.558], wide: [47.888, 2.189, 5.361], size: 1.04 }
   ];
 
-  var hero = document.querySelector(".hero"), pic = document.getElementById("heroPic"), shop = document.getElementById("heroShop"), nav = document.getElementById("heroNav");
-  if (!hero || !pic || !shop || !nav) return;
+  var hero = document.querySelector(".hero"), pic = document.getElementById("heroPic");
+  if (!hero || !pic) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var at = 0, moving = 0, queued = null, due = false, waiting = {}, bars = [], pause;
+  var at = 0, moving = 0, timer = 0, due = false, waiting = {};
 
-  function el(tag, cls, text) {
+  function el(tag, cls) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
     return n;
   }
 
@@ -75,46 +73,10 @@
     box.appendChild(stage);
     pic.appendChild(box);
     s.box = box;
-    var a = el("a", "btn", "Shop ");
-    a.href = s.link;
-    a.appendChild(el("span", "hero-sport", s.name.toLowerCase()));
-    var now = el("span", "hero-now", "now");
-    now.appendChild(el("span", "sr-only", ", " + s.name.toLowerCase()));
-    a.appendChild(now);
-    shop.appendChild(a);
-    s.btn = a;
     ball.src = "assets/hero/ball-" + s.file + ".webp";
     img.src = "assets/hero/hero-" + s.file + "-phone-760.webp";
     s.loading = true;
-    return Promise.all([img.decode(), ball.decode()]).then(function () { s.loading = false; }, function () { s.loading = false; s.missing = true; }).then(advance);
-  }
-  function buildNav() {
-    pause = el("button", "hero-pause");
-    pause.type = "button";
-    pause.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>';
-    pause.addEventListener("click", function () { hold("button", !waiting.button); });
-    nav.appendChild(pause);
-    SLIDES.forEach(function (s, i) {
-      var b = el("button", "hero-bar");
-      b.type = "button";
-      b.appendChild(el("span", "hero-bar-name", s.name));
-      var line = el("span", "hero-line"), fill = el("i");
-      line.appendChild(fill);
-      b.appendChild(line);
-      b.addEventListener("click", function () { go(i, i > at ? 1 : -1); });
-      fill.addEventListener("animationend", function () { due = true; advance(); });
-      nav.appendChild(b);
-      bars.push(b);
-    });
-    hero.style.setProperty("--slide-time", SECONDS + "s");
-    nav.classList.remove("is-off");
-    mark();
-    label();
-  }
-  function label() { pause.setAttribute("aria-label", waiting.button ? "Play the slides" : "Pause the slides"); }
-  function mark() {
-    bars.forEach(function (b, i) { if (i === at) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-    SLIDES.forEach(function (s, i) { s.btn.classList.toggle("is-off", i !== at); });
+    Promise.all([img.decode(), ball.decode()]).catch(function () { s.missing = true; }).then(function () { s.loading = false; if (due) advance(); });
   }
 
   /* ---------- Move ---------- */
@@ -125,8 +87,6 @@
     s.box.classList.remove("is-still");
   }
   function go(n, dir) {
-    if (moving) { queued = [n, dir]; return; }
-    if (n === at || !SLIDES[n].box) return;
     var from = SLIDES[at], to = SLIDES[n];
     if (!to.box.classList.contains("is-on")) place(to, dir);
     to.box.classList.add("is-on");
@@ -136,14 +96,13 @@
     to.box.style.setProperty("--p", 0);
     from.box.style.setProperty("--p", -dir);
     at = n;
-    due = false;
-    mark();
+    settle();
+    count();
+  }
+  function settle() {
     moving = setTimeout(function () {
       moving = 0;
       SLIDES.forEach(function (s, i) { if (s.box && i !== at) s.box.classList.remove("is-on"); });
-      var q = queued;
-      queued = null;
-      if (q) go(q[0], q[1]);
     }, calm.matches ? 0 : 950);
   }
   /* The next slide in a direction. One whose photo could not be loaded is passed over. */
@@ -152,27 +111,33 @@
     do n = (n + dir + SLIDES.length) % SLIDES.length; while (n !== at && SLIDES[n].missing);
     return n;
   }
-  /* Time is up: move on as soon as the next photo is in and nobody has asked the slides to wait. */
+  /* Count down to the next slide, unless something asks the slides to wait. */
+  function count() {
+    clearTimeout(timer);
+    due = false;
+    if (!calm.matches && !Object.keys(waiting).length) timer = setTimeout(advance, SECONDS * 1000);
+  }
   function advance() {
-    if (!due || hero.classList.contains("is-waiting")) return;
     var n = neighbour(1);
-    if (n !== at && !SLIDES[n].loading) go(n, 1);
+    if (n === at) return;
+    due = SLIDES[n].loading; /* a photo still on its way slides in as soon as it arrives */
+    if (!due) go(n, 1);
   }
 
-  /* ---------- When to wait: pause button, using the buttons, page scrolled past, another tab, finger on the photo ---------- */
+  /* ---------- When to wait: page scrolled past, another tab, finger on the photo, or the keyboard pause button ---------- */
   function hold(why, on) {
+    if (!!waiting[why] === on) return;
     if (on) waiting[why] = true; else delete waiting[why];
-    hero.classList.toggle("is-waiting", Object.keys(waiting).length > 0);
-    hero.classList.toggle("is-stopped", !!waiting.button);
-    if (pause) label();
-    advance();
+    count();
   }
-  [hero.querySelector(".hero-go"), nav].forEach(function (n) {
-    n.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold("mouse", true); });
-    n.addEventListener("pointerleave", function () { hold("mouse", false); });
-  });
-  hero.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) hold("keyboard", true); });
-  hero.addEventListener("focusout", function () { hold("keyboard", false); });
+  /* Not seen by mouse or touch visitors: it appears only when reached with the Tab key or a screen reader. */
+  function addPause() {
+    var b = el("button", "hero-pause");
+    b.type = "button";
+    b.textContent = "Pause photos";
+    b.addEventListener("click", function () { hold("button", !waiting.button); b.textContent = waiting.button ? "Play photos" : "Pause photos"; });
+    hero.querySelector(".hero-copy").appendChild(b);
+  }
   document.addEventListener("visibilitychange", function () { hold("tab", document.hidden); });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { hold("away", e[e.length - 1].intersectionRatio < 0.5); }, { threshold: [0, 0.5, 1] }).observe(hero);
 
@@ -181,6 +146,7 @@
   hero.addEventListener("pointerdown", function (e) {
     swiped = false;
     if (e.pointerType === "mouse" || !e.isPrimary || moving || !SLIDES[1].box || neighbour(1) === at) return;
+    hold("finger", true);
     start = { x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0 };
   });
   hero.addEventListener("pointermove", function (e) {
@@ -189,7 +155,6 @@
     if (!start.on) {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - start.y)) return;
       start.on = swiped = true;
-      hold("finger", true);
       pic.classList.add("is-drag");
     }
     var dir = dx < 0 ? 1 : -1;
@@ -206,14 +171,13 @@
     if (!start) return;
     var s = start;
     start = null;
-    if (!s.on) return;
     hold("finger", false);
+    if (!s.on) return;
     var fast = Math.abs(s.dx) / Math.max(1, e.timeStamp - s.t) > 0.35;
     if (e.type === "pointerup" && (Math.abs(s.dx) > hero.offsetWidth * 0.22 || (fast && Math.abs(s.dx) > 24))) { go(neighbour(s.dir), s.dir); return; }
     pic.classList.remove("is-drag");
     pic.style.removeProperty("--drag");
-    var other = SLIDES[neighbour(s.dir)];
-    moving = setTimeout(function () { moving = 0; other.box.classList.remove("is-on"); }, calm.matches ? 0 : 950);
+    settle();
   }
   hero.addEventListener("pointerup", release);
   hero.addEventListener("pointercancel", release);
@@ -221,14 +185,13 @@
 
   /* ---------- Start ---------- */
   SLIDES[0].box = pic.querySelector(".hero-slide");
-  SLIDES[0].btn = shop.querySelector(".btn");
   aim();
   window.addEventListener("resize", aim);
   function begin() {
-    var ready = SLIDES.slice(1).map(build);
+    SLIDES.slice(1).forEach(build);
     aim();
-    buildNav();
-    ready[0].then(function () { hero.classList.add("is-auto"); });
+    if (!calm.matches) addPause();
+    count();
   }
   if (document.readyState === "complete") begin(); else window.addEventListener("load", begin);
 })();

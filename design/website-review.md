@@ -39,12 +39,14 @@ message, form destination and field names, analytics ID, domain and hosting.
 
 ## Opening slides, signature and company details (draft)
 
-- `slides.js` slides the five opening photos every 6 seconds: all sports, cricket, football, hockey, basketball. The Shop button follows the sport.
-- They wait while the pause button is on, the mouse or keyboard is on the buttons, a finger is on the photo, the page is scrolled past, or another tab is open. Visitors who asked for less movement get no automatic sliding. Without scripts the first photo shows.
+- `slides.js` slides the five opening photos by itself, one every 3 seconds (`SECONDS` at the top of the file). The owner asked for no sport names and no slide controls, so none are shown. A finger can swipe the photos.
+- One "Shop now" button, the same on every slide, goes to the sportswear section.
+- The slides wait while a finger is on the photo, the page is scrolled past, or another tab is open. Visitors who asked for less movement get no automatic sliding. Without scripts the first photo shows.
+- A pause button exists for keyboard and screen reader visitors only. It is invisible until reached with the Tab key.
 - The first photo loads as before. The other four load after the page is ready (about 190 KB on a phone). A photo that fails to load is passed over.
 - `assets/brand/signature.svg` is redrawn from the letterhead: the original letter shapes, set to the letterhead's slant, with its red brush stroke. Used in the opening section, the footer and Our story.
 - Footer: registered office and factory, GSTIN, CIN and MSME number, copied from the letterhead. The GSTIN's check letter is correct. NSIC and EIC registration are not mentioned, because current certificates were not seen.
-- Checked: 2,380 automatic checks, including slide timing, pause, swipe, keyboard, 22 screen sizes and where each ball lands.
+- Checked: 2,378 automatic checks, including slide timing, swipe, keyboard, 22 screen sizes and where each ball lands.
 
 ## Tested (Chromium, local copy, outside traffic blocked)
 
