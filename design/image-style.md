@@ -17,11 +17,21 @@ The JP logo was tried on the kit and the owner chose to leave it off. It stays i
 
 | File (assets/look) | Place |
 |---|---|
-| sport-football, sport-cricket, sport-basketball, sport-volleyball, sport-hockey | Shop by sport |
-| all-sports | Shop by sport, last square |
-| teamwear-huddle, teamwear-stitch | Custom teamwear |
+| wide-football | Shop by sport, first photo, grows to fill the screen |
+| sport-cricket, sport-basketball | Shop by sport, pair of squares |
+| pop-volleyball, pop-hockey | Shop by sport, break out of their frames |
+| all-sports | Shop by sport, last photo, full screen |
+| teamwear-huddle, teamwear-stitch | Custom teamwear, full screen, the second slides over the first |
+| assets/hero/ball | The ball that drops out of the opening photo |
+| sport-football, sport-volleyball, sport-hockey | Not used now. Kept for the earlier all-squares version |
 
-Each photo is saved at 720, 1080 and 1600 px.
+Each photo is saved at 720, 1080 and 1600 px. Full-screen photos also have a 1900 or 2048 px file.
+
+## Out-of-frame photos
+
+A file ending in `-cut` is the same photo with the background removed. It lies exactly on top of the original,
+and the original is cropped smaller, so the ball, hands or stick stick out of the frame. If a photo is replaced,
+its `-cut` file must be made again from the new photo at the same size.
 
 ## Text to reuse for a new photo
 

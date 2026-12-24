@@ -107,4 +107,14 @@
     });
   }
   start();
+
+  /* Where the ball in the opening photo lands: on the line where the photo meets the white page. */
+  var hero = $(".hero"), ball = $("#heroBall");
+  function aim() {
+    var h = hero.getBoundingClientRect(), s = ball.parentNode.getBoundingClientRect(), wide = h.width >= 1024;
+    var size = ball.offsetWidth * (wide ? 1.85 : 1.45), out = Math.min(wide ? 42 : 20, size * 0.4);
+    ball.style.setProperty("--dx", Math.round(h.left + h.width * (wide ? 0.46 : 0.86) - s.left - ball.offsetLeft - ball.offsetWidth / 2) + "px");
+    ball.style.setProperty("--dy", Math.round(h.bottom + out - size / 2 - s.top - ball.offsetTop - ball.offsetHeight / 2) + "px");
+  }
+  if (hero && ball) { aim(); window.addEventListener("resize", aim); }
 })();

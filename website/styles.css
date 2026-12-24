@@ -111,11 +111,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .viewer .icon-btn { position: absolute; top: 8px; right: 8px; }
 
 /* ---------- Campaign ---------- */
-.hero { --ring: #fff; position: relative; display: flex; flex-direction: column; align-items: center; min-height: clamp(520px, 77vh, 760px); padding: calc(var(--hdr) + 8px + env(safe-area-inset-top)) var(--gut) 52px; background: var(--night); color: var(--white); overflow: hidden; }
+.hero { --ring: #fff; position: relative; display: flex; flex-direction: column; align-items: center; min-height: clamp(520px, 77vh, 760px); padding: calc(var(--hdr) + 8px + env(safe-area-inset-top)) var(--gut) 52px; background: var(--night); color: var(--white); }
 @supports (height: 1svh) { .hero { min-height: clamp(520px, 77svh, 760px); } }
-.hero picture { position: relative; flex: 1 1 0; width: 100%; min-height: 250px; }
-.hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 100%; }
-.hero-copy { position: relative; display: grid; justify-items: center; padding-top: 6px; }
+.hero-pic { position: relative; flex: 1 1 0; width: 100%; min-height: 250px; container-type: size; }
+.hero-stage { position: absolute; bottom: 0; left: 50%; width: min(100cqw, 100cqh * 1140 / 1426); aspect-ratio: 1140 / 1426; transform: translateX(-50%); container-type: size; }
+.hero-clip { position: absolute; inset: 0; overflow: hidden; }
+.hero-clip img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* The ball is a separate layer, placed exactly where it sits in the photo */
+.hero-ball { position: absolute; z-index: 2; top: 4.979%; left: 42.105%; width: 11.228%; pointer-events: none; }
+.hero-copy { position: relative; z-index: 1; display: grid; justify-items: center; padding-top: 6px; }
 .hero h1 { line-height: 0; }
 .hero h1 img { width: clamp(190px, 53.4vw, 300px); }
 .hero-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; margin-top: 24px; }
@@ -127,7 +131,9 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .go:hover svg, .tile:hover .tile-go svg { transform: translateX(4px); } }
 @media (min-width: 64em), (min-width: 40em) and (max-height: 500px) {
   .hero { display: block; min-height: clamp(560px, 87vh, 900px); padding: 0; }
-  .hero picture { position: absolute; top: calc(var(--hdr) + 13px); bottom: 0; left: 69.6%; display: block; width: auto; min-height: 0; aspect-ratio: 1820 / 1426; transform: translateX(-59.3%); }
+  .hero-pic { position: absolute; top: calc(var(--hdr) + 13px); bottom: 0; left: 69.6%; width: auto; min-height: 0; aspect-ratio: 1820 / 1426; transform: translateX(-59.3%); }
+  .hero-stage { inset: 0; width: auto; aspect-ratio: auto; transform: none; }
+  .hero-ball { left: 54.67%; width: 7.033%; }
   .hero-copy { position: absolute; left: 10%; top: 47%; justify-items: start; padding: 0; }
   .hero h1 img { width: clamp(208px, 21.9vw, 380px); }
   .hero-go { justify-content: flex-start; gap: 8px 34px; margin-top: 34px; }
@@ -135,7 +141,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .go { min-height: 51px; font-size: .875rem; }
 }
 @supports (height: 1svh) { @media (min-width: 64em) { .hero { min-height: clamp(560px, 87svh, 900px); } } }
-@media (min-width: 40em) and (max-height: 500px) { .hero { min-height: 340px; } .hero picture { left: 77%; } .hero-copy { top: 40%; } .hero-go { gap: 8px 22px; margin-top: 20px; } .hero-go .btn { min-width: 130px; } }
+@media (min-width: 40em) and (max-height: 500px) { .hero { min-height: 340px; } .hero-pic { left: 77%; } .hero-copy { top: 40%; } .hero-go { gap: 8px 22px; margin-top: 20px; } .hero-go .btn { min-width: 130px; } }
 
 /* ---------- Sections ---------- */
 .sec { padding: 28px var(--gut) 30px; }
@@ -216,8 +222,103 @@ noscript .note { margin-top: 16px; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .panel img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
-  .panel:hover img { transform: scale(1.025); }
+  .panel:not(.wide):hover img { transform: scale(1.025); }
 }
+
+/* ---------- Large photos and out-of-frame photos ----------
+   Everything here is complete as a still page. The movement is added further down. */
+.grow, .pop, .wide { --ring: #fff; grid-column: 1 / -1; }
+.grow-view, .panel.wide { --tall: calc(100vh - var(--hdr)); height: var(--tall); min-height: 30em; aspect-ratio: auto; }
+@supports (height: 1svh) { .grow-view, .panel.wide { --tall: calc(100svh - var(--hdr)); } }
+.grow-view { position: relative; display: flex; align-items: flex-end; background: var(--white); color: var(--white); overflow: hidden; }
+.grow-box { position: absolute; inset: 0; background: var(--navy); }
+.grow-box::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(rgb(5 12 26 / 0), rgb(5 12 26 / .72) 62%, rgb(5 12 26 / .86)); }
+.grow-box img, .grow-cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 90% 50%; pointer-events: none; }
+.grow-copy { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; width: 100%; padding: 0 var(--gut) 30px; }
+.grow-copy h3 { width: 100%; font: 700 min(25vw, 9rem)/.78 var(--head); letter-spacing: -.015em; text-transform: uppercase; }
+.grow-copy p { max-width: 22em; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
+.grow-copy .btn { min-width: 150px; min-height: 52px; }
+.pop { display: grid; gap: 22px; padding: 26px 0 46px; background: var(--white); overflow-x: clip; }
+.pop-art { position: relative; }
+.pop-art img { display: block; width: 100%; }
+.pop-cut { position: absolute; inset: 0; pointer-events: none; }
+.pop-up .pop-box { clip-path: inset(40% 9% 0 0); }
+.pop-out .pop-box { clip-path: inset(0 0 25% 33%); }
+.pop-copy { --ring: var(--blue); padding: 0 var(--gut); }
+.pop-copy h3 { font: 700 min(19vw, 6rem)/.86 var(--head); letter-spacing: -.012em; text-transform: uppercase; }
+.pop-copy p { margin-top: 14px; font-size: 1rem; }
+.pop-copy .btn { margin-top: 22px; min-width: 150px; min-height: 52px; }
+.wide .panel-copy { max-width: none; }
+.wide p { max-width: 27em; }
+.wide img { object-position: 50% 42%; }
+.stack .wide + .wide img { object-position: 62% 18%; }
+@media (min-width: 48em) {
+  .grow-view { --in-b: 30%; }
+  .grow-copy { padding-bottom: clamp(28px, 3.4vw, 52px); }
+  .grow-box img, .grow-cut { object-position: 50% 32%; }
+  @media (min-aspect-ratio: 19 / 10) { .grow-box img, .grow-cut { object-position: 50% 38%; } }
+  .grow-copy h3 { font-size: clamp(6.5rem, min(13.5vw, 22vh), 15.5rem); }
+  @media (max-height: 45em) { .grow-copy h3 { font-size: max(5rem, 17vh); } }
+  .grow-copy p { font-size: 1.1875rem; max-width: 26em; }
+  .pop { align-items: center; gap: 0; padding: 64px 0 90px; }
+  .pop-up { grid-template-columns: 56% 1fr; }
+  .pop-out { grid-template-columns: 1fr 64%; padding: 10px 0 30px; }
+  .pop-out .pop-art { order: 2; }
+  .pop-copy { padding: 0 var(--gut) 0 clamp(20px, 3vw, 56px); }
+  .pop-out .pop-copy { padding: 0 0 0 var(--gut); }
+  .pop-copy h3 { font-size: clamp(3.5rem, 8vw, 10rem); }
+  .pop-copy p { font-size: clamp(1rem, 1.35vw, 1.3125rem); }
+  .panel.wide h2, .panel.wide h3 { font-size: clamp(3rem, 6.4vw, 7.5rem); line-height: .9; }
+}
+/* Two full-screen photos, the second slides over the first */
+@media (min-height: 36em) { .stack .wide { position: sticky; top: var(--hdr); } }
+
+/* ---------- Movement that follows the scroll ----------
+   Plain CSS, so nothing runs in the background. Phones and browsers without it, and anyone
+   who has asked for less movement, get the finished still page above. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% exit 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-ball { --spin: 400deg; animation: ball-drop-phone linear both; animation-timeline: scroll(); animation-range: 0 55vh; }
+    .hero-clip img { animation: hero-sink linear both; animation-timeline: scroll(); animation-range: 0 90vh; }
+    @media (min-width: 64em) { .hero-ball { --spin: -400deg; animation-name: ball-drop; } }
+    .row > li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .row > li:nth-child(2) { --from: 74px; }
+    .row > li:nth-child(3) { --from: 106px; }
+    .row > li:nth-child(4) { --from: 138px; }
+    .panel:not(.wide) img { inset: -5% 0; height: 110%; animation: drift linear both; animation-timeline: view(); }
+    .pan img { animation: pan linear both; animation-timeline: view(); }
+    .stack .wide img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .pop { view-timeline: --pop block; }
+    .pop-box, .pop-cut, .pop-copy { animation: linear both; animation-timeline: --pop; }
+    .pop-up .pop-box { animation-name: frame-up; animation-range: cover 22% cover 52%; }
+    .pop-out .pop-box { animation-name: frame-out; animation-range: cover 22% cover 52%; }
+    .pop-copy { animation-name: slide; animation-range: cover 10% cover 46%; }
+    .pop-out .pop-copy { --from: -14px; }
+    @media (min-width: 64em) { .pop-up .pop-copy { --from: 70px; } .pop-out .pop-copy { --from: -70px; } }
+    .steps li { position: relative; }
+    .steps li::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--blue); transform-origin: 0 50%; animation: draw linear both; animation-timeline: view(); animation-range: entry 60% cover 38%; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 36em) {
+    .grow { height: calc(165vh - var(--hdr)); view-timeline: --grow block; }
+    .grow-view { position: sticky; top: var(--hdr); }
+    .grow-box { animation: grow linear both; animation-timeline: --grow; animation-range: contain 0% contain 62%; }
+    .grow-copy { animation: arrive linear both; animation-timeline: --grow; animation-range: contain 48% contain 84%; }
+    .grow:focus-within .grow-box, .grow:focus-within .grow-copy { animation: none; }
+  }
+}
+@keyframes ball-drop { 0% { transform: translate(calc(var(--dx, -39cqw) * 0.000), calc(var(--dy, 88cqh) * 0.000)) rotate(calc(var(--spin) * 0.00)) scale(1.000); } 3% { transform: translate(calc(var(--dx, -39cqw) * 0.228), calc(var(--dy, 88cqh) * 0.000)) rotate(calc(var(--spin) * 0.03)) scale(1.026); } 6% { transform: translate(calc(var(--dx, -39cqw) * 0.390), calc(var(--dy, 88cqh) * 0.000)) rotate(calc(var(--spin) * 0.06)) scale(1.051); } 9% { transform: translate(calc(var(--dx, -39cqw) * 0.488), calc(var(--dy, 88cqh) * 0.000)) rotate(calc(var(--spin) * 0.09)) scale(1.077); } 12% { transform: translate(calc(var(--dx, -39cqw) * 0.520), calc(var(--dy, 88cqh) * 0.000)) rotate(calc(var(--spin) * 0.12)) scale(1.102); } 20% { transform: translate(calc(var(--dx, -39cqw) * 0.603), calc(var(--dy, 88cqh) * 0.076)) rotate(calc(var(--spin) * 0.20)) scale(1.170); } 30% { transform: translate(calc(var(--dx, -39cqw) * 0.696), calc(var(--dy, 88cqh) * 0.175)) rotate(calc(var(--spin) * 0.30)) scale(1.255); } 40% { transform: translate(calc(var(--dx, -39cqw) * 0.777), calc(var(--dy, 88cqh) * 0.279)) rotate(calc(var(--spin) * 0.40)) scale(1.340); } 50% { transform: translate(calc(var(--dx, -39cqw) * 0.845), calc(var(--dy, 88cqh) * 0.388)) rotate(calc(var(--spin) * 0.50)) scale(1.425); } 60% { transform: translate(calc(var(--dx, -39cqw) * 0.901), calc(var(--dy, 88cqh) * 0.501)) rotate(calc(var(--spin) * 0.60)) scale(1.510); } 70% { transform: translate(calc(var(--dx, -39cqw) * 0.944), calc(var(--dy, 88cqh) * 0.619)) rotate(calc(var(--spin) * 0.70)) scale(1.595); } 80% { transform: translate(calc(var(--dx, -39cqw) * 0.975), calc(var(--dy, 88cqh) * 0.741)) rotate(calc(var(--spin) * 0.80)) scale(1.680); } 90% { transform: translate(calc(var(--dx, -39cqw) * 0.994), calc(var(--dy, 88cqh) * 0.868)) rotate(calc(var(--spin) * 0.90)) scale(1.765); } 100% { transform: translate(calc(var(--dx, -39cqw) * 1.000), calc(var(--dy, 88cqh) * 1.000)) rotate(calc(var(--spin) * 1.00)) scale(1.850); } }
+@keyframes ball-drop-phone { 0% { transform: translate(calc(var(--dx, 38cqw) * 0.000), calc(var(--dy, 120cqh) * 0.000)) rotate(calc(var(--spin) * 0.00)) scale(1.000); } 3% { transform: translate(calc(var(--dx, 38cqw) * 0.228), calc(var(--dy, 120cqh) * 0.022)) rotate(calc(var(--spin) * 0.03)) scale(1.014); } 6% { transform: translate(calc(var(--dx, 38cqw) * 0.390), calc(var(--dy, 120cqh) * 0.044)) rotate(calc(var(--spin) * 0.06)) scale(1.027); } 9% { transform: translate(calc(var(--dx, 38cqw) * 0.488), calc(var(--dy, 120cqh) * 0.067)) rotate(calc(var(--spin) * 0.09)) scale(1.040); } 12% { transform: translate(calc(var(--dx, 38cqw) * 0.520), calc(var(--dy, 120cqh) * 0.090)) rotate(calc(var(--spin) * 0.12)) scale(1.054); } 20% { transform: translate(calc(var(--dx, 38cqw) * 0.603), calc(var(--dy, 120cqh) * 0.155)) rotate(calc(var(--spin) * 0.20)) scale(1.090); } 30% { transform: translate(calc(var(--dx, 38cqw) * 0.696), calc(var(--dy, 120cqh) * 0.241)) rotate(calc(var(--spin) * 0.30)) scale(1.135); } 40% { transform: translate(calc(var(--dx, 38cqw) * 0.777), calc(var(--dy, 120cqh) * 0.333)) rotate(calc(var(--spin) * 0.40)) scale(1.180); } 50% { transform: translate(calc(var(--dx, 38cqw) * 0.845), calc(var(--dy, 120cqh) * 0.430)) rotate(calc(var(--spin) * 0.50)) scale(1.225); } 60% { transform: translate(calc(var(--dx, 38cqw) * 0.901), calc(var(--dy, 120cqh) * 0.533)) rotate(calc(var(--spin) * 0.60)) scale(1.270); } 70% { transform: translate(calc(var(--dx, 38cqw) * 0.944), calc(var(--dy, 120cqh) * 0.641)) rotate(calc(var(--spin) * 0.70)) scale(1.315); } 80% { transform: translate(calc(var(--dx, 38cqw) * 0.975), calc(var(--dy, 120cqh) * 0.755)) rotate(calc(var(--spin) * 0.80)) scale(1.360); } 90% { transform: translate(calc(var(--dx, 38cqw) * 0.994), calc(var(--dy, 120cqh) * 0.875)) rotate(calc(var(--spin) * 0.90)) scale(1.405); } 100% { transform: translate(calc(var(--dx, 38cqw) * 1.000), calc(var(--dy, 120cqh) * 1.000)) rotate(calc(var(--spin) * 1.00)) scale(1.450); } }
+@keyframes hero-sink { to { transform: translateY(9%); } }
+@keyframes rise { from { transform: translateY(var(--from, 42px)); } }
+@keyframes drift { from { translate: 0 -4.4%; } to { translate: 0 4.4%; } }
+@keyframes pan { from { object-position: 18% 4%; } to { object-position: 82% 96%; } }
+@keyframes settle { from { transform: scale(1.16); } }
+@keyframes frame-up { from { clip-path: inset(0); } }
+@keyframes frame-out { from { clip-path: inset(0); } }
+@keyframes slide { from { transform: translateX(var(--from, 14px)); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes grow { from { clip-path: inset(0 var(--in-r, 24%) var(--in-b, 46%) 0); } to { clip-path: inset(0); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(70px); } 55% { opacity: 1; } }
 
 /* ---------- Custom teamwear feature ---------- */
 .kit { --ring: #fff; position: relative; background: var(--navy); color: var(--white); overflow: hidden; }

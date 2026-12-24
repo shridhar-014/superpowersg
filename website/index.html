@@ -165,13 +165,18 @@
 
     <!-- ============ 1. CAMPAIGN ============ -->
     <section class="hero" id="home">
-      <picture>
-        <source media="(min-width: 64em), (min-width: 40em) and (max-height: 500px)" type="image/avif" srcset="assets/hero/hero-martial-wide-910.avif 910w, assets/hero/hero-martial-wide-1820.avif 1820w" sizes="(min-width: 64em) min(62vw, 1050px), 60vw" width="1820" height="1426">
-        <source media="(min-width: 64em), (min-width: 40em) and (max-height: 500px)" type="image/webp" srcset="assets/hero/hero-martial-wide-910.webp 910w, assets/hero/hero-martial-wide-1820.webp 1820w" sizes="(min-width: 64em) min(62vw, 1050px), 60vw" width="1820" height="1426">
-        <source type="image/avif" srcset="assets/hero/hero-martial-phone-420.avif 420w, assets/hero/hero-martial-phone-760.avif 760w, assets/hero/hero-martial-phone-1140.avif 1140w" sizes="min(86vw, 480px)" width="1140" height="1426">
-        <source type="image/webp" srcset="assets/hero/hero-martial-phone-420.webp 420w, assets/hero/hero-martial-phone-760.webp 760w, assets/hero/hero-martial-phone-1140.webp 1140w" sizes="min(86vw, 480px)" width="1140" height="1426">
-        <img src="assets/hero/hero-martial-phone.jpg" alt="Two martial artists in white uniforms, one leaping, beneath a football" width="1140" height="1426" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="hero-pic"><div class="hero-stage">
+        <div class="hero-clip">
+          <picture>
+            <source media="(min-width: 64em), (min-width: 40em) and (max-height: 500px)" type="image/avif" srcset="assets/hero/hero-martial-wide-910.avif 910w, assets/hero/hero-martial-wide-1820.avif 1820w" sizes="(min-width: 64em) min(62vw, 1050px), 60vw" width="1820" height="1426">
+            <source media="(min-width: 64em), (min-width: 40em) and (max-height: 500px)" type="image/webp" srcset="assets/hero/hero-martial-wide-910.webp 910w, assets/hero/hero-martial-wide-1820.webp 1820w" sizes="(min-width: 64em) min(62vw, 1050px), 60vw" width="1820" height="1426">
+            <source type="image/avif" srcset="assets/hero/hero-martial-phone-420.avif 420w, assets/hero/hero-martial-phone-760.avif 760w, assets/hero/hero-martial-phone-1140.avif 1140w" sizes="min(86vw, 480px)" width="1140" height="1426">
+            <source type="image/webp" srcset="assets/hero/hero-martial-phone-420.webp 420w, assets/hero/hero-martial-phone-760.webp 760w, assets/hero/hero-martial-phone-1140.webp 1140w" sizes="min(86vw, 480px)" width="1140" height="1426">
+            <img src="assets/hero/hero-martial-phone.jpg" alt="Two martial artists in white uniforms, one leaping, beneath a football" width="1140" height="1426" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <img class="hero-ball" id="heroBall" src="assets/hero/ball.webp" alt="" width="360" height="360" decoding="async">
+      </div></div>
       <div class="hero-copy">
         <h1><img src="assets/brand/tagline-white.svg" alt="Quality Par Excellence" width="620" height="67"></h1>
         <div class="hero-go">
@@ -206,16 +211,21 @@
     </section>
 
     <!-- ============ 3. SHOP BY SPORT ============
-         Full-width pairs of square photos. Every photo follows design/image-style.md -->
+         Football grows to fill the screen. Volleyball and hockey break out of their frames:
+         "-cut" files are the same photo with the background removed, laid exactly on top.
+         Every photo follows design/image-style.md -->
     <section id="sports" aria-labelledby="sportsTitle">
       <h2 class="panels-title" id="sportsTitle">Shop by sport</h2>
       <ul class="panels">
-        <li class="panel">
-          <img src="assets/look/sport-football-1080.webp" srcset="assets/look/sport-football-720.webp 720w, assets/look/sport-football-1080.webp 1080w, assets/look/sport-football-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" alt="Footballer in white kit striking a ball in mid-air at dusk" width="1600" height="1600" loading="lazy" decoding="async">
-          <div class="panel-copy">
-            <h3>Football</h3>
-            <p>Footballs from NIVIA, Cosco, Vector X and more.</p>
-            <a class="btn" href="shop.html?c=Football">Shop now<span class="sr-only"> football</span></a>
+        <li class="grow">
+          <div class="grow-view">
+            <div class="grow-box"><img src="assets/look/wide-football-1080.webp" srcset="assets/look/wide-football-1080.webp 1080w, assets/look/wide-football-1600.webp 1600w, assets/look/wide-football-2048.webp 2048w" sizes="(min-width: 48em) 100vw, 500px" alt="Footballer in white kit striking a ball in mid-air at dusk" width="2048" height="2048" loading="lazy" decoding="async"></div>
+            <div class="grow-copy">
+              <h3>Football</h3>
+              <p>Footballs from NIVIA, Cosco, Vector X and more.</p>
+              <a class="btn" href="shop.html?c=Football">Shop now<span class="sr-only"> football</span></a>
+            </div>
+            <img class="grow-cut" src="assets/look/wide-football-cut-1080.webp" srcset="assets/look/wide-football-cut-1080.webp 1080w, assets/look/wide-football-cut-1600.webp 1600w, assets/look/wide-football-cut-2048.webp 2048w" sizes="(min-width: 48em) 100vw, 500px" alt="" width="2048" height="2048" loading="lazy" decoding="async">
           </div>
         </li>
         <li class="panel">
@@ -234,24 +244,30 @@
             <a class="btn" href="shop.html?c=Basketball">Shop now<span class="sr-only"> basketball</span></a>
           </div>
         </li>
-        <li class="panel">
-          <img src="assets/look/sport-volleyball-1080.webp" srcset="assets/look/sport-volleyball-720.webp 720w, assets/look/sport-volleyball-1080.webp 1080w, assets/look/sport-volleyball-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" alt="Two hands blocking a yellow and blue volleyball above the net" width="1600" height="1600" loading="lazy" decoding="async">
-          <div class="panel-copy">
+        <li class="pop pop-up">
+          <div class="pop-art">
+            <img class="pop-box" src="assets/look/pop-volleyball-1080.webp" srcset="assets/look/pop-volleyball-720.webp 720w, assets/look/pop-volleyball-1080.webp 1080w, assets/look/pop-volleyball-1600.webp 1600w" sizes="(min-width: 48em) 56vw, 100vw" alt="Two hands blocking a yellow and blue volleyball above the net" width="1600" height="1600" loading="lazy" decoding="async">
+            <img class="pop-cut" src="assets/look/pop-volleyball-cut-1080.webp" srcset="assets/look/pop-volleyball-cut-720.webp 720w, assets/look/pop-volleyball-cut-1080.webp 1080w, assets/look/pop-volleyball-cut-1600.webp 1600w" sizes="(min-width: 48em) 56vw, 100vw" alt="" width="1600" height="1600" loading="lazy" decoding="async">
+          </div>
+          <div class="pop-copy">
             <h3>Volleyball</h3>
             <p>Practice and match balls in sizes 4 and 5.</p>
-            <a class="btn" href="shop.html?c=Volleyball">Shop now<span class="sr-only"> volleyball</span></a>
+            <a class="btn btn-ink" href="shop.html?c=Volleyball">Shop now<span class="sr-only"> volleyball</span></a>
           </div>
         </li>
-        <li class="panel">
-          <img src="assets/look/sport-hockey-1080.webp" srcset="assets/look/sport-hockey-720.webp 720w, assets/look/sport-hockey-1080.webp 1080w, assets/look/sport-hockey-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" alt="Hockey player driving an orange ball across wet blue turf" width="1600" height="1600" loading="lazy" decoding="async">
-          <div class="panel-copy">
+        <li class="pop pop-out">
+          <div class="pop-art">
+            <img class="pop-box" src="assets/look/pop-hockey-1080.webp" srcset="assets/look/pop-hockey-720.webp 720w, assets/look/pop-hockey-1080.webp 1080w, assets/look/pop-hockey-1600.webp 1600w" sizes="(min-width: 48em) 64vw, 100vw" alt="Hockey player driving an orange ball across wet blue turf" width="1600" height="1056" loading="lazy" decoding="async">
+            <img class="pop-cut" src="assets/look/pop-hockey-cut-1080.webp" srcset="assets/look/pop-hockey-cut-720.webp 720w, assets/look/pop-hockey-cut-1080.webp 1080w, assets/look/pop-hockey-cut-1600.webp 1600w" sizes="(min-width: 48em) 64vw, 100vw" alt="" width="1600" height="1056" loading="lazy" decoding="async">
+          </div>
+          <div class="pop-copy">
             <h3>Hockey</h3>
             <p>Sticks, balls and goalkeeper gear.</p>
-            <a class="btn" href="shop.html?c=Hockey">Shop now<span class="sr-only"> hockey</span></a>
+            <a class="btn btn-ink" href="shop.html?c=Hockey">Shop now<span class="sr-only"> hockey</span></a>
           </div>
         </li>
-        <li class="panel">
-          <img src="assets/look/all-sports-1080.webp" srcset="assets/look/all-sports-720.webp 720w, assets/look/all-sports-1080.webp 1080w, assets/look/all-sports-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" alt="Cricket bat, hockey stick and balls for five sports laid out on a blue court" width="1600" height="1600" loading="lazy" decoding="async">
+        <li class="panel wide pan">
+          <img src="assets/look/all-sports-1080.webp" srcset="assets/look/all-sports-720.webp 720w, assets/look/all-sports-1080.webp 1080w, assets/look/all-sports-1600.webp 1600w, assets/look/all-sports-2048.webp 2048w" sizes="(min-width: 48em) 100vw, 500px" alt="Cricket bat, hockey stick and balls for five sports laid out on a blue court" width="1600" height="1600" loading="lazy" decoding="async">
           <div class="panel-copy">
             <h3>Every sport</h3>
             <p>See the full range, with prices, in one place.</p>
@@ -277,17 +293,17 @@
 
     <!-- ============ 5. CUSTOM TEAMWEAR ============ -->
     <section id="teamwear" aria-labelledby="kitTitle">
-      <div class="panels">
-        <div class="panel">
-          <img src="assets/look/teamwear-huddle-1080.webp" srcset="assets/look/teamwear-huddle-720.webp 720w, assets/look/teamwear-huddle-1080.webp 1080w, assets/look/teamwear-huddle-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" alt="Five players seen from behind in matching blue and white jerseys, arms around each other" width="1600" height="1600" loading="lazy" decoding="async">
+      <div class="stack">
+        <div class="panel wide">
+          <img src="assets/look/teamwear-huddle-1080.webp" srcset="assets/look/teamwear-huddle-720.webp 720w, assets/look/teamwear-huddle-1080.webp 1080w, assets/look/teamwear-huddle-1600.webp 1600w, assets/look/teamwear-huddle-1900.webp 1900w" sizes="(min-width: 48em) 100vw, 500px" alt="Five players seen from behind in matching blue and white jerseys, arms around each other" width="1600" height="1600" loading="lazy" decoding="async">
           <div class="panel-copy">
             <h2 id="kitTitle">Wear your colours</h2>
             <p>Custom kits for schools, clubs and academies. Tell us your sport, quantity and deadline.</p>
             <a class="btn" href="teamwear.html#quote">Get a quote</a>
           </div>
         </div>
-        <div class="panel">
-          <img src="assets/look/teamwear-stitch-1080.webp" srcset="assets/look/teamwear-stitch-720.webp 720w, assets/look/teamwear-stitch-1080.webp 1080w, assets/look/teamwear-stitch-1600.webp 1600w" sizes="(min-width: 48em) 50vw, 100vw" alt="Sewing machine stitching a white panel to blue jersey fabric" width="1600" height="1600" loading="lazy" decoding="async">
+        <div class="panel wide">
+          <img src="assets/look/teamwear-stitch-1080.webp" srcset="assets/look/teamwear-stitch-720.webp 720w, assets/look/teamwear-stitch-1080.webp 1080w, assets/look/teamwear-stitch-1600.webp 1600w, assets/look/teamwear-stitch-2048.webp 2048w" sizes="(min-width: 48em) 100vw, 500px" alt="Sewing machine stitching a white panel to blue jersey fabric" width="1600" height="1600" loading="lazy" decoding="async">
           <div class="panel-copy">
             <h3>Made to your design</h3>
             <p>Your colours, crest, names and numbers on every shirt.</p>
